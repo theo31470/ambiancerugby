@@ -159,6 +159,8 @@ async function gameRow(g: any, c: Competition, label: string, idx: TeamIndex): P
     home_score: st === "scheduled" ? null : g.scores?.home ?? null, away_score: st === "scheduled" ? null : g.scores?.away ?? null,
     // score brut d'API-Sports, gardé à part : la base le départage avec celui de la feuille officielle (garder_score_direct)
     ...(st === "live" || st === "halftime" ? { api_dom: g.scores?.home ?? null, api_ext: g.scores?.away ?? null } : {}),
+    // score final d'API-Sports : il l'emporte sur la feuille LNR si elles divergent (garder_score_direct)
+    ...(st === "finished" ? { api_final_dom: g.scores?.home ?? null, api_final_ext: g.scores?.away ?? null } : {}),
     status: st, clock: st === "live" ? HORLOGE[g.status?.short] ?? null : null,
     linescores: lines.length ? lines : null, source: "apisports", external_id: String(g.id),
   };
