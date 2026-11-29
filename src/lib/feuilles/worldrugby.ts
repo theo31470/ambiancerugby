@@ -435,8 +435,9 @@ export async function importerFeuilleWr(db: SupabaseClient, m: MatchWr, opts: { 
   const scores = s.match.scores ?? [];
   const officiel = (i: 0 | 1) => (scores.length === 2 ? Number(scores[cible.inverse ? 1 - i : i]) : null);
   // en direct, le score de l'API stats est en retard sur le fil (0-0 alors qu'un essai transformé est au fil) :
-  // on prend le plus haut des deux, et jamais moins que le score déjà affiché (un score ne redescend pas)
-  const enDirect = (i: 0 | 1, cote: "home" | "away", avant: number | null) => Math.max(officiel(i) ?? 0, pts(cote), avant ?? 0);
+  // on prend le plus haut des deux. Le score World Rugby peut redescendre (essai refusé à la vidéo) : on le suit.
+  // Sans score officiel (API muette), on ne baisse jamais le score déjà affiché.
+  const enDirect = (i: 0 | 1, cote: "home" | "away", avant: number | null) => (officiel(i) == null ? Math.max(pts(cote), avant ?? 0) : Math.max(officiel(i) ?? 0, pts(cote)));
   const dom = live ? enDirect(0, "home", m.home_score) : officiel(0) ?? pts("home");
   const ext = live ? enDirect(1, "away", m.away_score) : officiel(1) ?? pts("away");
   // essais : fil du match, ou à défaut la somme des essais des joueurs (fil absent chez World Rugby)
