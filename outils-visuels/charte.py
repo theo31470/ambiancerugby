@@ -28,11 +28,17 @@ def frame():
             f'<span class="l" style="font-size:14px;color:{CRE}">@ambiancerugbyy</span>'
             f'<span style="width:70px;height:2px;background:linear-gradient(270deg,transparent,{ACC})"></span></div>')
 def title(big,script,top):
-    return (f'<div class="a" style="left:0;right:0;top:{top}px;text-align:center">'
-            f'<div class="w" style="font-size:{D.get("bigsize",230)}px;color:#fff;'
-            f'text-shadow:-3px 0 0 rgba(255,40,80,.45),3px 0 0 rgba(40,200,255,.45),0 18px 40px rgba(0,0,0,.6)">{big}</div>'
-            f'<div style="position:absolute;left:0;right:0;top:{D.get("stop",120)}px;font-family:Daf;font-size:{D.get("ssize",210)}px;line-height:1;color:{ACC};transform:rotate(-7deg);'
-            f'text-shadow:0 0 26px {ACC}66,0 8px 18px rgba(0,0,0,.6)">{script}</div></div>')
+    h=(f'<div class="a" style="left:0;right:0;top:{top}px;text-align:center">'
+       f'<div class="w" style="font-size:{D.get("bigsize",230)}px;color:#fff;'
+       f'text-shadow:-3px 0 0 rgba(255,40,80,.45),3px 0 0 rgba(40,200,255,.45),0 18px 40px rgba(0,0,0,.6)">{big}</div>')
+    if D.get('goldcaps'):
+        h+=(f'<div class="w" style="position:absolute;left:0;right:0;top:{D.get("stop",120)}px;font-size:{D.get("ssize",210)}px;'
+            'background:linear-gradient(180deg,#f6e3a6 0%,#d1ae66 45%,#8a6a2a 60%,#e9cf8a 85%);-webkit-background-clip:text;background-clip:text;color:transparent;'
+            f'filter:drop-shadow(0 6px 14px rgba(0,0,0,.7)) drop-shadow(0 0 18px rgba(209,174,102,.35))">{script}</div>')
+    else:
+        h+=(f'<div style="position:absolute;left:0;right:0;top:{D.get("stop",120)}px;font-family:Daf;font-size:{D.get("ssize",210)}px;line-height:1;color:{ACC};transform:rotate(-7deg);'
+            f'text-shadow:0 0 26px {ACC}66,0 8px 18px rgba(0,0,0,.6)">{script}</div>')
+    return h+'</div>'
 def tile(img,c1,c2,side):
     rad='14px 0 0 14px' if side=='l' else '0 14px 14px 0'
     return (f'<div style="width:210px;height:210px;border-radius:{rad};background:linear-gradient(160deg,{c1},{c2});display:flex;align-items:center;justify-content:center;'
@@ -62,13 +68,30 @@ def finish(p):
     acc=np.array([int(ACC[i:i+2],16) for i in (1,3,5)],np.float32)/255
     leakL=np.exp(-((xx/W)/.10)**2)*np.exp(-((yy/H-.35)/.35)**2)*.55
     leakR=np.exp(-(((W-xx)/W)/.08)**2)*np.exp(-((yy/H-.7)/.3)**2)*.45
-    out=1-(1-out)*(1-leakL[...,None]*np.array([1,.35,.25]))*(1-leakR[...,None]*acc)
+    out=1-(1-out)*(1-leakL[...,None]*(acc if D.get('goldleak') else np.array([1,.35,.25])))*(1-leakR[...,None]*acc)
     # lignes fines + grain + vignette
     out*=(1-.06*((yy.astype(int)%6)<2))[...,None]
     out+=np.random.default_rng(2).normal(0,.018,out.shape[:2])[...,None]
     out*=np.clip(1-.35*np.clip(r-.7,0,1),0,1)[...,None]
     Image.fromarray((np.clip(out,0,1)*255).astype(np.uint8)).save(p)
-PAGE=f'<div class="p">{jdm() if MODE=="jdm" else ""}{frame()}</div>'
+def score():
+    A,B=D['a'],D['b']; sa,sb=D['sa'],D['sb']
+    hero=''.join(f'<img class="a" src="file://{h["src"]}" style="{h["css"]}">' for h in D['hero'])
+    def n(v,w): return f'<span class="w" style="font-size:104px;color:{"#fff" if w else "rgba(255,255,255,.45)"};{"text-shadow:0 0 30px "+ACC+"66" if w else ""}">{v}</span>'
+    T=D.get('tiletop',990)
+    return (f'<img class="a" src="file://{D["bg"]}" style="{D.get("bgstyle","inset:0;width:100%;height:100%;object-fit:cover;object-position:"+D.get("bgpos","50% 50%"))};filter:{D.get("bgfilter","blur(5px) brightness(.55) saturate(1.1)")}">'
+            f'<div class="a" style="inset:0;background:radial-gradient(80% 50% at 50% 30%,transparent,rgba(5,6,12,.45))"></div>'
+            + hero +
+            '<div class="a" style="inset:0;background:linear-gradient(180deg,rgba(5,6,12,.8),transparent 26%,transparent 50%,rgba(5,6,12,.94) 78%)"></div>'
+            + title(D['big'],D['script'],D.get('ttop',118))
+            + ''.join(f'<img class="a" src="file://{h["src"]}" style="{h["css"]}">' for h in D.get('over',[]))
+            + f'<div class="a" style="left:0;right:0;top:{T}px;display:flex;justify-content:center;align-items:stretch;box-shadow:none">'
+            f'<div style="display:flex;box-shadow:0 26px 50px rgba(0,0,0,.7)">{tile(A["logo"],A["c1"],A["c2"],"l")}'
+            f'<div style="width:400px;height:210px;background:linear-gradient(180deg,#14161f,#07080d);display:flex;align-items:center;justify-content:center;gap:18px;box-shadow:inset 0 0 0 2px {ACC}">'
+            f'{n(sa,sa>=sb)}<span style="width:26px;height:9px;background:{ACC};margin-top:-8px"></span>{n(sb,sb>=sa)}</div>'
+            f'{tile(B["logo"],B["c1"],B["c2"],"r")}</div></div>'
+            f'<div class="a l" style="left:0;right:0;top:{T+232}px;text-align:center;font-size:15px;color:{CRE}">{D["lieu"]}</div>')
+PAGE=f'<div class="p">{jdm() if MODE=="jdm" else score()}{frame()}</div>' 
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
