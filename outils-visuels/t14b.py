@@ -66,7 +66,7 @@ def affiche(x,y,w,h,m,tag,when):
     def side(k,al):
         n=C[k][0]
         return (f'<div class="a" style="{al}:0;top:54px;width:50%;bottom:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">'
-                f'{badge(k,140)}<span class="d" style="font-size:44px;color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.7)">{n}</span></div>')
+                f'{badge(k,140)}<span class="d" style="font-size:{44 if len(n)<11 else 32}px;white-space:nowrap;color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.7)">{n}</span></div>')
     return (f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-shadow:0 30px 50px -12px rgba(0,0,0,.95),0 0 40px rgba(209,174,102,.25),inset 0 0 0 2.5px {GO},inset 0 1px 0 rgba(255,240,200,.5)">'
             f'<div class="a" style="left:0;top:0;width:{w}px;height:{h-64}px;clip-path:polygon(0 0,56% 0,44% 100%,0 100%);background:linear-gradient(160deg,{ca},#0a0907 85%);opacity:.75"></div>'
             f'<div class="a" style="left:0;top:0;width:{w}px;height:{h-64}px;clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%);background:linear-gradient(200deg,{cb},#0a0907 85%);opacity:.75"></div>'
@@ -107,7 +107,7 @@ def clubbg(k,w,side):
             f'<div class="a" style="left:{w/2-30}px;top:-40px;width:60px;height:760px;background:linear-gradient(rgba(255,250,235,.25),transparent);filter:blur(18px);transform:rotate({8 if side=="l" else -8}deg);mix-blend-mode:screen"></div>')
 if MODE=='prog':
     J=DATA['jours']; sat,sun=J[0]['matchs'],J[1]['matchs']
-    body+=label(304,'En ouverture','Samedi 28 novembre')+row(354,104,sat[0],'14h30')
+    body+=label(304,'En ouverture',J[0]['label'])+row(354,104,sat[0],'14h30')
     body+=label(484,'Samedi 16h35','Le multiplex')
     for i,m in enumerate(sat[1:5]): body+=cell(56+(i%2)*494,534+(i//2)*150,474,138,m)
     body+=label(842,'Les affiches','Prime time')
