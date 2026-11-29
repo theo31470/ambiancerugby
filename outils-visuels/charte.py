@@ -25,7 +25,7 @@ def frame():
             f'<img class="a" src="file://{R}/public/logo-blanc.png" style="right:46px;top:34px;height:72px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))">'
             f'<div class="a" style="left:0;right:0;bottom:34px;display:flex;justify-content:center;align-items:center;gap:16px">'
             f'<span style="width:70px;height:2px;background:linear-gradient(90deg,transparent,{ACC})"></span>'
-            f'<span class="l" style="font-size:14px;color:{CRE}">@ambiancerugbyy</span>'
+            f'<span class="l" style="font-size:14px;color:{CRE}">@ambiancerugby</span>'
             f'<span style="width:70px;height:2px;background:linear-gradient(270deg,transparent,{ACC})"></span></div>')
 def title(big,script,top):
     h=(f'<div class="a" style="left:0;right:0;top:{top}px;text-align:center">'
