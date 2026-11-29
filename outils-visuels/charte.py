@@ -3,16 +3,20 @@ python3 charte.py jdm data.json out.png"""
 import asyncio, json, os, sys, numpy as np
 from PIL import Image, ImageFilter
 HERE=os.path.dirname(os.path.abspath(__file__)); SP=os.path.dirname(HERE)
-R='/home/claude/theo31470/ambiancerugby'; BS=f'{SP}/fonts-bs/package/files'
+R='/home/claude/theo31470/ambiancerugby'; BS=f'{SP}/fonts-bs/package/files'; FN=f'{SP}/fonts-new'
 MODE,D,OUT=sys.argv[1],json.load(open(sys.argv[2])),sys.argv[3]
 ACC=D.get('acc','#e9f04e'); CRE='#f4e9dc'
 CSS=f'''@font-face{{font-family:"BS";src:url(file://{BS}/big-shoulders-display-latin-900-normal.woff2);font-weight:900}}
 @font-face{{font-family:"Shrik";src:url(file://{R}/src/app/fonts/shrikhand.woff2)}}
 @font-face{{font-family:"Bricolage";src:url(file://{R}/src/app/fonts/bricolage.woff2);font-weight:200 800}}
+@font-face{{font-family:"AW";src:url(file://{FN}/fontsource-variable-archivo-5.3.0/package/files/archivo-latin-wdth-italic.woff2);font-weight:100 900;font-stretch:62% 125%;font-style:italic}}
+@font-face{{font-family:"AWn";src:url(file://{FN}/fontsource-variable-archivo-5.3.0/package/files/archivo-latin-wdth-normal.woff2);font-weight:100 900;font-stretch:62% 125%}}
+@font-face{{font-family:"Daf";src:url(file://{FN}/fontsource-mr-dafoe-5.3.0/package/files/mr-dafoe-latin-400-normal.woff2)}}
 *{{margin:0;box-sizing:border-box}} body{{background:#000}}
 .p{{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Bricolage;background:#07080d;color:#fff}}
 .a{{position:absolute}} .d{{font-family:BS;font-weight:900;text-transform:uppercase;line-height:.82}}
-.l{{font-family:Bricolage;font-weight:800;letter-spacing:.22em;text-transform:uppercase}}'''
+.l{{font-family:AWn;font-weight:700;font-stretch:115%;letter-spacing:.18em;text-transform:uppercase}}
+.w{{font-family:AW;font-style:italic;font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.9;letter-spacing:-.02em}}'''
 def frame():
     """éléments fixes de la charte"""
     return (f'<div class="a" style="left:46px;top:46px;display:flex;align-items:center;gap:14px">'
@@ -25,10 +29,10 @@ def frame():
             f'<span style="width:70px;height:2px;background:linear-gradient(270deg,transparent,{ACC})"></span></div>')
 def title(big,script,top):
     return (f'<div class="a" style="left:0;right:0;top:{top}px;text-align:center">'
-            f'<div class="d" style="display:inline-block;font-size:250px;font-style:italic;transform:skewX(-10deg);letter-spacing:.01em;color:#fff;'
-            f'text-shadow:-4px 0 0 rgba(255,40,80,.55),4px 0 0 rgba(40,200,255,.55),0 18px 40px rgba(0,0,0,.6)">{big}</div>'
-            f'<div style="position:absolute;left:0;right:0;top:118px;font-family:Shrik;font-size:132px;color:{ACC};transform:rotate(-8deg);'
-            f'text-shadow:0 0 30px {ACC}88,0 10px 22px rgba(0,0,0,.65)">{script}</div></div>')
+            f'<div class="w" style="font-size:{D.get("bigsize",230)}px;color:#fff;'
+            f'text-shadow:-3px 0 0 rgba(255,40,80,.45),3px 0 0 rgba(40,200,255,.45),0 18px 40px rgba(0,0,0,.6)">{big}</div>'
+            f'<div style="position:absolute;left:0;right:0;top:{D.get("stop",120)}px;font-family:Daf;font-size:{D.get("ssize",210)}px;line-height:1;color:{ACC};transform:rotate(-7deg);'
+            f'text-shadow:0 0 26px {ACC}66,0 8px 18px rgba(0,0,0,.6)">{script}</div></div>')
 def tile(img,c1,c2,side):
     rad='14px 0 0 14px' if side=='l' else '0 14px 14px 0'
     return (f'<div style="width:210px;height:210px;border-radius:{rad};background:linear-gradient(160deg,{c1},{c2});display:flex;align-items:center;justify-content:center;'
@@ -44,7 +48,7 @@ def jdm():
             + title(D['big'],D['script'],D.get('ttop',118))
             + f'<div class="a" style="left:0;right:0;top:{D.get("tiletop",960)}px;display:flex;justify-content:center;align-items:center">'
             f'<div style="position:relative;display:flex;box-shadow:0 26px 50px rgba(0,0,0,.7)">{tile(A["logo"],A["c1"],A["c2"],"l")}{tile(B["logo"],B["c1"],B["c2"],"r")}'
-            f'<div class="d" style="position:absolute;left:50%;top:-36px;transform:translateX(-50%);background:#fff;color:#07080d;font-size:42px;padding:8px 18px 4px;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.5)">{D["heure"]}</div></div></div>'
+            f'<div class="w" style="position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:#fff;color:#07080d;font-size:38px;padding:8px 20px 6px;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.5)">{D["heure"]}</div></div></div>'
             f'<div class="a l" style="left:0;right:0;top:{D.get("tiletop",960)+232}px;text-align:center;font-size:15px;color:{CRE}">{D["lieu"]}</div>')
 def finish(p):
     im=Image.open(p).convert('RGB'); a=np.array(im).astype(np.float32)/255; H,W,_=a.shape
