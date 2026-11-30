@@ -1,0 +1,56 @@
+{
+ "theme": {
+  "accent": "#e9f04e",
+  "ink": "#10120a",
+  "light": "#ffe9c7",
+  "text": "#f4f1e6"
+ },
+ "tag": "Nations Championship 2026",
+ "chip": "Récap · 1/7",
+ "script": "Le grand récap du",
+ "titre": "Tournoi",
+ "tsize": 170,
+ "ghost": "2026",
+ "layout": "affiche",
+ "hero": "/home/claude/gfx/up-fr-jalibert.png",
+ "hero_nom": "Matthieu Jalibert",
+ "hero_flag": "🇫🇷",
+ "hero_txt": "Meilleure note du tournoi · 8,7",
+ "champion": {
+  "c": "FRA",
+  "nom": "France",
+  "txt": "40-34 face à l'Afrique du Sud · finale à Londres"
+ },
+ "chiffres": [
+  [
+   "42",
+   "matchs"
+  ],
+  [
+   "346",
+   "essais"
+  ],
+  [
+   "2 427",
+   "points"
+  ],
+  [
+   "12",
+   "nations"
+  ]
+ ],
+ "nations": [
+  "FRA",
+  "RSA",
+  "NZL",
+  "ENG",
+  "IRL",
+  "SCO",
+  "WAL",
+  "ITA",
+  "ARG",
+  "AUS",
+  "JPN",
+  "FIJ"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "theme": {
+  "accent": "#e9f04e",
+  "ink": "#10120a",
+  "light": "#ffe9c7",
+  "text": "#f4f1e6"
+ },
+ "tag": "Nations Championship 2026",
+ "chip": "Récap · 1/7",
+ "script": "Le récap du",
+ "titre": "Tournoi",
+ "layout": "une",
+ "photo": "/tmp/claude-0/-home-claude/a6b2b622-e6d0-5a98-aff0-9617e70986bb/scratchpad/render/vic-up.png",
+ "pos": "50% 0%",
+ "champion": {
+  "c": "FRA",
+  "nom": "France",
+  "score": "40-34",
+  "txt": "face à l'Afrique du Sud · Londres"
+ },
+ "sommaire": [
+  "Le XV du tournoi",
+  "Les marqueurs",
+  "Le plaquage",
+  "Les réalisateurs",
+  "Les perforateurs",
+  "Le grattage"
+ ]
+}

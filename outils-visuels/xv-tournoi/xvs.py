@@ -210,13 +210,114 @@ def pays():
                 f'font-size:{24 if lead else 20}px;padding-top:3px;box-shadow:0 4px 10px rgba(0,0,0,.6);z-index:8">{p["rang"]}</div>')
         y += h + 14
     return out
+
+def cover():
+    P = D['panneaux']; n = len(P); W = 976; gap = 10; w = (W - gap * (n - 1)) / n; top = 430; H = 660; sk = 34; out = ''
+    for i, p in enumerate(P):
+        x = 52 + i * (w + gap); c1, c2, c3 = NAT[p['c']]
+        clip = f'clip-path:polygon({sk}px 0,100% 0,calc(100% - {sk}px) 100%,0 100%)'
+        out += (f'<div class="a" style="left:{x}px;top:{top}px;width:{w+sk}px;height:{H}px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6));z-index:3">'
+                f'<div class="a" style="inset:0;{clip};overflow:hidden;background:linear-gradient(180deg,{c1} 0%,{c3} 70%,#0b0c10 100%)">'
+                f'<img class="a" src="file://{SP}/logos-nat/{p["c"].lower()}-w.png" style="left:50%;top:24px;width:{w*1.4:.0f}px;transform:translateX(-50%) rotate(-10deg);opacity:.14">'
+                f'<img class="a" src="file://{HD}/{p["img"]}.png" style="left:50%;top:{H-200-w*2.15:.0f}px;width:{w*2.15:.0f}px;transform:translateX(-50%);filter:contrast(1.06);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 98%)">'
+                f'<div class="a" style="left:0;right:0;bottom:0;height:320px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 35%,rgba(0,0,0,.88) 70%)"></div>'
+                f'<div class="a" style="left:0;right:0;bottom:0;height:6px;display:flex">' + ''.join(f'<div style="flex:1;background:{col}"></div>' for col in FLAG[p['c']]) + '</div>'
+                f'<div class="a" style="left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.4)"></div></div>'
+                f'<div class="a" style="left:{sk/2}px;right:{sk/2}px;bottom:30px;text-align:center;z-index:4">'
+                f'<img src="file://{SP}/logos-nat/{p["c"].lower()}{"" if p["c"] in ("FRA","ENG","RSA","ITA","ARG","JPN") else "-w"}.png" style="height:34px;max-width:70px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))">'
+                f'<div class="d" style="font-size:{56 if len(p["val"])<4 else 48}px;color:{AC};margin-top:10px;text-shadow:3px 3px 0 rgba(0,0,0,.4)">{p["val"]}</div>'
+                f'<div class="l" style="font-size:9px;letter-spacing:.16em;color:#fff;margin-top:6px">{p["quoi"]}</div>'
+                f'<div class="d" style="font-size:{22 if len(p["nom"])<10 else 18}px;color:#fff;margin-top:12px">{p["nom"]}</div></div></div>')
+    out += f'<div class="a l" style="left:56px;top:318px;font-size:15px;color:{TX};opacity:.85;z-index:7;letter-spacing:.28em">Tous les chiffres de la compétition · {D.get("sous","")}</div>'
+    out += (f'<div class="a" style="left:0;right:0;top:1128px;text-align:center;z-index:7">'
+            f'<div class="l" style="font-size:14px;color:#fff;letter-spacing:.3em">XV du tournoi · Marqueurs · Plaqueurs · Réalisateurs · Perforateurs · Gratteurs</div>'
+            f'<div style="margin-top:22px;display:inline-flex;align-items:center;gap:14px;background:{AC};color:{INK};padding:10px 22px 8px;{CLIP}"><span class="d" style="font-size:30px">Swipe</span><span class="d" style="font-size:30px">→</span></div></div>')
+    return out
+
+def affiche():
+    hero = D['hero']; out = ''
+    # couches géométriques derrière le héros
+    out += layer([(560,120),(1120,40),(1120,820),(700,980)], 'linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03))', 1)
+    out += layer([(760,60),(1120,0),(1120,420),(900,520)], 'linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.05))', .9)
+    out += f'<div class="a" style="inset:0;clip-path:polygon(700px 980px,1120px 820px,1120px 828px,703px 990px);background:{AC}"></div>'
+    # héros
+    out += (f'<img class="a" src="file://{hero}" style="left:{D.get("hx",430)}px;top:{D.get("hy",150)}px;width:{D.get("hw",860)}px;z-index:2;'
+            f'filter:contrast(1.08) saturate(1.05) drop-shadow(-18px 20px 30px rgba(0,0,0,.6));-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 86%),linear-gradient(90deg,transparent 17%,#000 32%);-webkit-mask-composite:source-in;mask-composite:intersect">')
+    out += (f'<div class="a" style="left:{D.get("cx",600)}px;top:{D.get("cy",842)}px;z-index:8">{tag(D["hero_nom"], 26, D["hero_flag"])}'
+            f'<div class="l" style="font-size:11px;color:#fff;margin:10px 0 0 4px;letter-spacing:.18em;text-shadow:0 2px 6px #000">{D["hero_txt"]}</div></div>')
+    # champion
+    ch = D['champion']
+    out += (f'<div class="a" style="left:52px;top:330px;z-index:6">'
+            f'<div class="l" style="display:inline-block;font-size:12px;background:{AC};color:{INK};padding:4px 10px 3px">🏆 Champion</div>'
+            f'<div style="display:flex;align-items:center;gap:16px;margin-top:14px">'
+            f'<img src="file://{SP}/logos-nat/{ch["c"].lower()}-w.png" style="height:74px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))">'
+            f'<div><div class="d" style="font-size:64px;color:#fff;text-shadow:4px 4px 0 {AC},0 10px 20px rgba(0,0,0,.5)">{ch["nom"]}</div>'
+            f'<div class="l" style="font-size:11px;color:{TX};opacity:.8;margin-top:10px;letter-spacing:.16em">{ch["txt"]}</div></div></div></div>')
+    # chiffres clés
+    for i, (v, l) in enumerate(D['chiffres']):
+        y = 520 + i * 118
+        out += (f'<div class="a" style="left:52px;top:{y}px;width:330px;z-index:6;border-top:1px solid rgba(255,255,255,.18);padding-top:16px;display:flex;align-items:baseline;gap:14px">'
+                f'<div class="d" style="font-size:76px;color:{AC};text-shadow:3px 3px 0 #8a8d22,0 8px 18px rgba(0,0,0,.5)">{v}</div>'
+                f'<div class="l" style="font-size:13px;color:#fff;letter-spacing:.22em">{l}</div></div>')
+    # bandeau des 12 nations
+    N = D['nations']; bw = 976 / len(N)
+    out += (f'<div class="a" style="left:0;right:0;top:1030px;height:200px;background:linear-gradient(180deg,rgba(5,6,8,0),rgba(5,6,8,.92) 30%,rgba(5,6,8,.96));z-index:7"></div>'
+            f'<div class="a l" style="left:52px;top:1076px;font-size:11px;color:{AC};z-index:8;letter-spacing:.3em">Les 12 nations engagées</div>')
+    for i, c in enumerate(N):
+        x = 52 + i * bw
+        out += (f'<div class="a" style="left:{x+4}px;top:1102px;width:{bw-8}px;height:104px;z-index:8;background:linear-gradient(180deg,{NAT[c][0]},{NAT[c][2]});clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)">'
+                f'<img class="a" src="file://{SP}/logos-nat/{c.lower()}-w.png" style="left:50%;top:14px;transform:translateX(-50%);height:52px;max-width:{bw-26:.0f}px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))">'
+                f'<div class="a l" style="left:0;right:0;top:74px;text-align:center;font-size:9px;color:#fff;letter-spacing:.14em">{c}</div>'
+                f'<div class="a" style="left:0;right:0;bottom:0;height:4px;display:flex">' + ''.join(f'<div style="flex:1;background:{col}"></div>' for col in FLAG[c]) + '</div></div>')
+    out += (f'<div class="a" style="right:44px;top:1000px;z-index:9;display:flex;align-items:center;gap:12px;background:{AC};color:{INK};padding:8px 18px 6px;{CLIP}">'
+            f'<span class="d" style="font-size:24px">Tous les chiffres</span><span class="d" style="font-size:24px">→</span></div>')
+    return out
+
+def une():
+    out = (f'<img class="a" src="file://{D["photo"]}" style="inset:0;width:1080px;height:1350px;object-fit:cover;object-position:{D.get("pos","50% 20%")};filter:contrast(1.06) saturate(.95)">'
+           f'<div class="a" style="inset:0;background:linear-gradient(180deg,rgba(5,6,8,.75) 0%,rgba(5,6,8,0) 22%,rgba(5,6,8,0) 42%,rgba(5,6,8,.88) 66%,#050608 84%)"></div>'
+           f'<div class="a" style="left:0;top:0;width:10px;height:1350px;background:{AC};z-index:12"></div>')
+    out += (f'<div class="a l" style="left:52px;top:46px;font-size:13px;color:#fff;z-index:9">{D["tag"]} · <span style="background:{AC};color:{INK};padding:3px 8px">{D["chip"]}</span></div>'
+            f'<img class="a" src="file://{R}/public/logo-blanc.png" style="right:44px;top:30px;height:62px;z-index:9">')
+    out += (f'<div class="a" style="left:46px;top:770px;z-index:9"><span style="position:absolute;left:8px;top:-8px;font-family:Shrik;font-size:60px;color:{AC};transform:rotate(-7deg);text-shadow:0 6px 14px rgba(0,0,0,.6);white-space:nowrap;z-index:2">{D["script"]}</span>'
+            f'<div class="d" style="font-size:190px;padding-top:54px;color:#fff;white-space:nowrap;text-shadow:3px 3px 0 #e8e6dc,6px 6px 0 {AC},9px 9px 0 #8a8d22,12px 14px 18px rgba(0,0,0,.6)">{D["titre"]}</div></div>')
+    ch = D['champion']
+    out += (f'<div class="a" style="left:52px;top:1050px;z-index:9;display:flex;align-items:center;gap:14px">'
+            f'<img src="file://{SP}/logos-nat/{ch["c"].lower()}-w.png" style="height:46px">'
+            f'<div class="d" style="font-size:34px;color:#fff">{ch["nom"]} <span style="color:{AC}">{ch["score"]}</span></div>'
+            f'<div class="l" style="font-size:11px;color:{TX};opacity:.75;letter-spacing:.16em">{ch["txt"]}</div></div>')
+    S = D['sommaire']; out += f'<div class="a" style="left:52px;right:52px;top:1124px;height:1px;background:rgba(255,255,255,.22);z-index:9"></div>'
+    for i, t in enumerate(S):
+        col, row = i % 3, i // 3; x = 52 + col * 330; y = 1142 + row * 46
+        out += (f'<div class="a" style="left:{x}px;top:{y}px;z-index:9;display:flex;align-items:baseline;gap:12px;white-space:nowrap">'
+                f'<span class="d" style="font-size:30px;color:{AC}">{i+2:02d}</span><span class="d" style="font-size:26px;color:#fff">{t}</span></div>')
+    return out
+def mosaique():
+    J = D['xv']; cols = 5; gw = 976; gap = 8; tw = (gw - gap * (cols - 1)) / cols; th = 232; y0 = 330; out = ''
+    for i, p in enumerate(J):
+        c = p['c']; x = 52 + (i % cols) * (tw + gap); y = y0 + (i // cols) * (th + gap)
+        out += (f'<div class="a" style="left:{x}px;top:{y}px;width:{tw}px;height:{th}px;overflow:hidden;background:linear-gradient(180deg,{NAT[c][0]},{NAT[c][2]});z-index:3;box-shadow:0 12px 20px rgba(0,0,0,.5)">'
+                f'<img class="a" src="file://{SP}/logos-nat/{c.lower()}-w.png" style="right:-26px;top:-14px;height:130px;opacity:.13;transform:rotate(-10deg)">'
+                f'<img class="a" src="file://{HD}/{p["img"]}.png" style="left:50%;bottom:0;width:{th*.95:.0f}px;transform:translateX(-50%);filter:contrast(1.05)">'
+                f'<div class="a" style="left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.8))"></div>'
+                f'<div class="a d" style="left:10px;top:8px;font-size:30px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)">{p["n"]}</div>'
+                f'<div class="a d" style="left:10px;right:8px;bottom:14px;font-size:{24 if len(p["nom"])<10 else 20}px;color:#fff;white-space:nowrap">{p["nom"]}</div>'
+                f'<div class="a" style="left:0;right:0;bottom:0;height:5px;display:flex">' + ''.join(f'<div style="flex:1;background:{col}"></div>' for col in FLAG[c]) + '</div></div>')
+    ch = D['champion']; yb = y0 + 3 * (th + gap) + 24
+    out += (f'<div class="a" style="left:52px;top:{yb}px;z-index:9;display:flex;align-items:center;gap:14px">'
+            f'<div class="l" style="font-size:12px;background:{AC};color:{INK};padding:4px 10px 3px">🏆 Champion</div>'
+            f'<img src="file://{SP}/logos-nat/{ch["c"].lower()}-w.png" style="height:44px">'
+            f'<div class="d" style="font-size:34px;color:#fff">{ch["nom"]} <span style="color:{AC}">{ch["score"]}</span></div>'
+            f'<div class="l" style="font-size:11px;color:{TX};opacity:.75;letter-spacing:.16em">{ch["txt"]}</div></div>'
+            f'<div class="a l" style="left:52px;top:{yb+70}px;font-size:12px;color:{TX};opacity:.8;letter-spacing:.24em;z-index:9">Le XV · Marqueurs · Plaqueurs · Réalisateurs · Perforateurs · Gratteurs</div>')
+    return out
 def foot():
     return (f'<div class="a" style="left:52px;right:52px;top:1288px;height:46px;display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;z-index:11">'
             f'<span class="d" style="font-size:26px">Nations Championship <span style="color:{AC}">2026</span></span><img src="file://{R}/public/logo-blanc.png" style="height:44px;width:80px;object-fit:contain">'
             f'<span class="d" style="font-size:26px;text-align:right">@ambiance<span style="color:{AC}">rugby</span></span></div>')
 POST = ('<div class="a" style="inset:0;background:radial-gradient(110% 80% at 50% 55%,transparent 55%,rgba(0,0,0,.6));z-index:8;pointer-events:none"></div>')
-BODY = {'cartes': cards, 'barres': bars, 'podium': podium, 'pays': pays}.get(D.get('layout'), lambda: hero() + rows())()
-PAGE = f'<div class="p">{backdrop()}{ghost()}{title()}{BODY}{foot()}{POST}</div>'
+BODY = {'cartes': cards, 'barres': bars, 'podium': podium, 'pays': pays, 'cover': cover, 'affiche': affiche, 'une': une, 'mosaique': mosaique}.get(D.get('layout'), lambda: hero() + rows())()
+PAGE = (f'<div class="p">{BODY}{foot()}{POST}</div>' if D.get('layout') == 'une' else f'<div class="p">{backdrop()}{ghost()}{title()}{BODY}{foot()}{POST}</div>')
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as pw:

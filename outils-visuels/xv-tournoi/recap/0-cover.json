@@ -1,0 +1,60 @@
+{
+ "theme": {
+  "accent": "#e9f04e",
+  "ink": "#10120a",
+  "light": "#ffe9c7",
+  "text": "#f4f1e6"
+ },
+ "tag": "Nations Championship 2026",
+ "chip": "Récap · 1/7",
+ "script": "Le récap du",
+ "titre": "Tournoi",
+ "tsize": 190,
+ "ghost": "2026",
+ "layout": "cover",
+ "panneaux": [
+  {
+   "c": "FRA",
+   "img": "jalibert",
+   "nom": "Jalibert",
+   "val": "8,7",
+   "quoi": "meilleure note"
+  },
+  {
+   "c": "FRA",
+   "img": "attissogbe",
+   "nom": "Attissogbe",
+   "val": "461",
+   "quoi": "mètres · 6 essais"
+  },
+  {
+   "c": "NZL",
+   "img": "jordan",
+   "nom": "Jordan",
+   "val": "6",
+   "quoi": "essais"
+  },
+  {
+   "c": "WAL",
+   "img": "jac-morgan",
+   "nom": "Jac Morgan",
+   "val": "134",
+   "quoi": "plaquages"
+  },
+  {
+   "c": "ARG",
+   "img": "albornoz",
+   "nom": "Albornoz",
+   "val": "57",
+   "quoi": "points"
+  },
+  {
+   "c": "ITA",
+   "img": "zuliani",
+   "nom": "Zuliani",
+   "val": "12",
+   "quoi": "grattages"
+  }
+ ],
+ "sous": "42 matchs analysés"
+}

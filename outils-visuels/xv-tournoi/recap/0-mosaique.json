@@ -1,0 +1,113 @@
+{
+ "theme": {
+  "accent": "#e9f04e",
+  "ink": "#10120a",
+  "light": "#ffe9c7",
+  "text": "#f4f1e6"
+ },
+ "tag": "Nations Championship 2026",
+ "chip": "Récap · 1/7",
+ "script": "Le récap du",
+ "titre": "Tournoi",
+ "tsize": 170,
+ "ghost": "2026",
+ "layout": "mosaique",
+ "xv": [
+  {
+   "n": 1,
+   "nom": "Genge",
+   "img": "genge",
+   "c": "ENG"
+  },
+  {
+   "n": 2,
+   "nom": "Kelleher",
+   "img": "kelleher",
+   "c": "IRL"
+  },
+  {
+   "n": 3,
+   "nom": "Griffin",
+   "img": "griffin",
+   "c": "WAL"
+  },
+  {
+   "n": 4,
+   "nom": "McCarthy",
+   "img": "mccarthy",
+   "c": "IRL"
+  },
+  {
+   "n": 5,
+   "nom": "Martin",
+   "img": "martin",
+   "c": "ENG"
+  },
+  {
+   "n": 6,
+   "nom": "Fagerson",
+   "img": "fagerson",
+   "c": "SCO"
+  },
+  {
+   "n": 7,
+   "nom": "Timoney",
+   "img": "timoney",
+   "c": "IRL"
+  },
+  {
+   "n": 8,
+   "nom": "Sititi",
+   "img": "sititi",
+   "c": "NZL"
+  },
+  {
+   "n": 9,
+   "nom": "Dupont",
+   "img": "dupont",
+   "c": "FRA"
+  },
+  {
+   "n": 10,
+   "nom": "Jalibert",
+   "img": "jalibert",
+   "c": "FRA"
+  },
+  {
+   "n": 11,
+   "nom": "Jordan",
+   "img": "jordan",
+   "c": "NZL"
+  },
+  {
+   "n": 12,
+   "nom": "Piccardo",
+   "img": "piccardo",
+   "c": "ARG"
+  },
+  {
+   "n": 13,
+   "nom": "Gourgues",
+   "img": "gourgues",
+   "c": "FRA"
+  },
+  {
+   "n": 14,
+   "nom": "Attissogbe",
+   "img": "attissogbe",
+   "c": "FRA"
+  },
+  {
+   "n": 15,
+   "nom": "Rowe",
+   "img": "rowe",
+   "c": "SCO"
+  }
+ ],
+ "champion": {
+  "c": "FRA",
+  "nom": "France",
+  "score": "40-34",
+  "txt": "face à l'Afrique du Sud · Londres"
+ }
+}
