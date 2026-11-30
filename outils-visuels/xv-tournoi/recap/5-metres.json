@@ -1,0 +1,67 @@
+{
+ "theme": {
+  "accent": "#e9f04e",
+  "ink": "#10120a",
+  "light": "#ffe9c7",
+  "text": "#f4f1e6"
+ },
+ "tag": "Nations Championship 2026",
+ "liste_titre": "La suite du classement",
+ "chip": "Récap · 5/6",
+ "script": "Les plus",
+ "titre": "Perforateurs",
+ "tsize": 132,
+ "unite": "mètres parcourus",
+ "ghost": "461",
+ "leaders": [
+  {
+   "nom": "Attissogbe",
+   "flag": "🇫🇷",
+   "val": "461",
+   "img": "attissogbe",
+   "sub": "France · 20 défenseurs battus · 8 franchissements"
+  }
+ ],
+ "liste": [
+  {
+   "rang": 2,
+   "nom": "Murray",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "nat": "Pays de Galles",
+   "val": "417 m",
+   "sub": "25 déf. battus · 6 franch."
+  },
+  {
+   "rang": 3,
+   "nom": "Earl",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "nat": "Angleterre",
+   "val": "398 m",
+   "sub": "18 déf. battus · 2 franch."
+  },
+  {
+   "rang": 4,
+   "nom": "Jorgensen",
+   "flag": "🇦🇺",
+   "nat": "Australie",
+   "val": "385 m",
+   "sub": "13 déf. battus · 11 franch."
+  },
+  {
+   "rang": 5,
+   "nom": "Wainiqolo",
+   "flag": "🇫🇯",
+   "nat": "Fidji",
+   "val": "368 m",
+   "sub": "45 déf. battus · 8 franch."
+  },
+  {
+   "rang": 6,
+   "nom": "Feyi-Waboso",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "nat": "Angleterre",
+   "val": "361 m",
+   "sub": "34 déf. battus · 8 franch."
+  }
+ ]
+}

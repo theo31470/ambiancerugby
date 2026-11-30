@@ -130,7 +130,7 @@ def lights():
     return svg + haze + low, ''
 LIGHTS, RIGS = lights()
 # ---------- titrage ----------
-title = (f'<div class="a l" style="left:52px;top:46px;font-size:13px;color:#fff;opacity:.92;z-index:9">{C["tag"]} · <span style="background:{AC};color:{INK};padding:3px 8px">Les mieux notés</span></div>'
+title = (f'<div class="a l" style="left:52px;top:46px;font-size:13px;color:#fff;opacity:.92;z-index:9">{C["tag"]} · <span style="background:{AC};color:{INK};padding:3px 8px">{C.get("chip","Les mieux notés")}</span></div>'
          f'<div class="a" style="left:46px;top:68px;z-index:9"><span style="position:absolute;left:8px;top:-2px;font-family:Shrik;font-size:56px;color:{AC};transform:rotate(-7deg);text-shadow:0 6px 14px rgba(0,0,0,.6);white-space:nowrap;z-index:2">Le XV du</span>'
          f'<div class="d" style="font-size:150px;padding-top:50px;color:#fff;white-space:nowrap;text-shadow:3px 3px 0 #e8e6dc,6px 6px 0 {AC},9px 9px 0 #8a8d22,12px 14px 18px rgba(0,0,0,.6)">Tournoi</div></div>'
          f'<div class="a l" style="left:52px;top:256px;width:380px;font-size:11px;line-height:1.7;color:{TX};opacity:.7;z-index:9">{C["sous"]}</div>')

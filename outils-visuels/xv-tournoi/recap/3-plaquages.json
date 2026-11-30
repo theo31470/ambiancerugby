@@ -1,0 +1,66 @@
+{
+ "theme": {
+  "accent": "#e9f04e",
+  "ink": "#10120a",
+  "light": "#ffe9c7",
+  "text": "#f4f1e6"
+ },
+ "tag": "Nations Championship 2026",
+ "liste_titre": "La suite du classement",
+ "chip": "Récap · 3/6",
+ "script": "Les rois du",
+ "titre": "Plaquage",
+ "unite": "plaquages réussis",
+ "ghost": "134",
+ "leaders": [
+  {
+   "nom": "Jac Morgan",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "val": "134",
+   "img": "jac-morgan",
+   "sub": "Pays de Galles · 7 matchs · 94 % de réussite"
+  }
+ ],
+ "liste": [
+  {
+   "rang": 2,
+   "nom": "Vintcent",
+   "flag": "🇮🇹",
+   "nat": "Italie",
+   "val": "129",
+   "sub": "7 matchs · 91 %"
+  },
+  {
+   "rang": 3,
+   "nom": "Jenkins",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "nat": "Pays de Galles",
+   "val": "112",
+   "sub": "4 matchs · 98 %"
+  },
+  {
+   "rang": 4,
+   "nom": "Wilson",
+   "flag": "🇦🇺",
+   "nat": "Australie",
+   "val": "106",
+   "sub": "7 matchs · 95 %"
+  },
+  {
+   "rang": 5,
+   "nom": "Botham",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "nat": "Pays de Galles",
+   "val": "99",
+   "sub": "6 matchs · 97 %"
+  },
+  {
+   "rang": 5,
+   "nom": "Coles",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "nat": "Angleterre",
+   "val": "99",
+   "sub": "7 matchs · 88 %"
+  }
+ ]
+}

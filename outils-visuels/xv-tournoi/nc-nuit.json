@@ -218,5 +218,6 @@
  "ghost_x": 220,
  "ghost_y": -40,
  "ghost_w": 640,
- "bigface": "/home/claude/gfx/up-fr-jalibert.png"
+ "bigface": "/home/claude/gfx/up-fr-jalibert.png",
+ "chip": "Récap · 1/6"
 }

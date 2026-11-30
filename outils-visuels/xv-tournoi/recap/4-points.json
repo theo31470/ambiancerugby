@@ -1,0 +1,67 @@
+{
+ "theme": {
+  "accent": "#e9f04e",
+  "ink": "#10120a",
+  "light": "#ffe9c7",
+  "text": "#f4f1e6"
+ },
+ "tag": "Nations Championship 2026",
+ "liste_titre": "La suite du classement",
+ "chip": "Récap · 4/6",
+ "script": "Les meilleurs",
+ "titre": "Réalisateurs",
+ "tsize": 132,
+ "unite": "points marqués",
+ "ghost": "57",
+ "leaders": [
+  {
+   "nom": "Albornoz",
+   "flag": "🇦🇷",
+   "val": "57",
+   "img": "albornoz",
+   "sub": "Argentine · 20 transfo · 4 pénalités · 1 essai"
+  }
+ ],
+ "liste": [
+  {
+   "rang": 2,
+   "nom": "Feinberg-Mngomezulu",
+   "flag": "🇿🇦",
+   "nat": "Afrique du Sud",
+   "val": "53",
+   "sub": "17 tr · 3 pén · 2 E"
+  },
+  {
+   "rang": 2,
+   "nom": "Prendergast",
+   "flag": "🇮🇪",
+   "nat": "Irlande",
+   "val": "53",
+   "sub": "21 tr · 2 pén · 1 E"
+  },
+  {
+   "rang": 2,
+   "nom": "Lucu",
+   "flag": "🇫🇷",
+   "nat": "France",
+   "val": "53",
+   "sub": "18 tr · 4 pén · 1 E"
+  },
+  {
+   "rang": 5,
+   "nom": "Fin Smith",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "nat": "Angleterre",
+   "val": "44",
+   "sub": "22 tr"
+  },
+  {
+   "rang": 6,
+   "nom": "Costelow",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "nat": "Pays de Galles",
+   "val": "42",
+   "sub": "21 tr"
+  }
+ ]
+}

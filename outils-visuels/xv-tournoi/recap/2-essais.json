@@ -1,0 +1,73 @@
+{
+ "theme": {
+  "accent": "#e9f04e",
+  "ink": "#10120a",
+  "light": "#ffe9c7",
+  "text": "#f4f1e6"
+ },
+ "tag": "Nations Championship 2026",
+ "liste_titre": "La suite du classement",
+ "chip": "Récap · 2/6",
+ "script": "Les meilleurs",
+ "titre": "Marqueurs",
+ "unite": "essais marqués",
+ "ghost": "6",
+ "leaders": [
+  {
+   "nom": "Jordan",
+   "flag": "🇳🇿",
+   "val": "6",
+   "img": "jordan",
+   "sub": "Nouvelle-Zélande · 5 matchs"
+  },
+  {
+   "nom": "Attissogbe",
+   "flag": "🇫🇷",
+   "val": "6",
+   "img": "attissogbe",
+   "sub": "France · 7 matchs"
+  }
+ ],
+ "liste": [
+  {
+   "rang": 3,
+   "nom": "Pollock",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "nat": "Angleterre",
+   "val": "5",
+   "sub": "7 matchs"
+  },
+  {
+   "rang": 3,
+   "nom": "Joseph",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "nat": "Angleterre",
+   "val": "5",
+   "sub": "3 matchs"
+  },
+  {
+   "rang": 3,
+   "nom": "Marx",
+   "flag": "🇿🇦",
+   "nat": "Afrique du Sud",
+   "val": "5",
+   "sub": "6 matchs"
+  },
+  {
+   "rang": 3,
+   "nom": "Baloucoune",
+   "flag": "🇮🇪",
+   "nat": "Irlande",
+   "val": "5",
+   "sub": "5 matchs"
+  },
+  {
+   "rang": 3,
+   "nom": "Adams",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "nat": "Pays de Galles",
+   "val": "5",
+   "sub": "5 matchs"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "theme": {
+  "accent": "#e9f04e",
+  "ink": "#10120a",
+  "light": "#ffe9c7",
+  "text": "#f4f1e6"
+ },
+ "tag": "Nations Championship 2026",
+ "liste_titre": "La suite du classement",
+ "chip": "Récap · 6/6",
+ "script": "Les rois du",
+ "titre": "Grattage",
+ "unite": "ballons récupérés",
+ "ghost": "12",
+ "leaders": [
+  {
+   "nom": "Zuliani",
+   "flag": "🇮🇹",
+   "val": "12",
+   "img": "zuliani",
+   "sub": "Italie · en seulement 4 matchs"
+  }
+ ],
+ "liste": [
+  {
+   "rang": 2,
+   "nom": "Salawa",
+   "flag": "🇫🇯",
+   "nat": "Fidji",
+   "val": "10",
+   "sub": "6 matchs"
+  },
+  {
+   "rang": 2,
+   "nom": "Gunter",
+   "flag": "🇯🇵",
+   "nat": "Japon",
+   "val": "10",
+   "sub": "7 matchs"
+  },
+  {
+   "rang": 4,
+   "nom": "Jac Morgan",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "nat": "Pays de Galles",
+   "val": "7",
+   "sub": "7 matchs"
+  },
+  {
+   "rang": 4,
+   "nom": "Tuisova",
+   "flag": "🇫🇯",
+   "nat": "Fidji",
+   "val": "7",
+   "sub": "5 matchs"
+  },
+  {
+   "rang": 4,
+   "nom": "Itoje",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "nat": "Angleterre",
+   "val": "7",
+   "sub": "4 matchs"
+  }
+ ]
+}
