@@ -69,5 +69,69 @@
    "val": "5",
    "sub": "5 matchs"
   }
- ]
+ ],
+ "joueurs": [
+  {
+   "rang": 1,
+   "prenom": "Will",
+   "nom": "Jordan",
+   "c": "NZL",
+   "flag": "🇳🇿",
+   "val": "6",
+   "img": "jordan",
+   "sub": "5 matchs"
+  },
+  {
+   "rang": 1,
+   "prenom": "Théo",
+   "nom": "Attissogbe",
+   "c": "FRA",
+   "flag": "🇫🇷",
+   "val": "6",
+   "img": "attissogbe",
+   "sub": "7 matchs"
+  },
+  {
+   "rang": 3,
+   "prenom": "Henry",
+   "nom": "Pollock",
+   "c": "ENG",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "val": "5",
+   "img": "pollock",
+   "sub": "7 matchs · 197 minutes jouées"
+  },
+  {
+   "rang": 3,
+   "prenom": "Will",
+   "nom": "Joseph",
+   "c": "ENG",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "val": "5",
+   "img": "joseph",
+   "sub": "3 matchs"
+  },
+  {
+   "rang": 3,
+   "prenom": "Malcolm",
+   "nom": "Marx",
+   "c": "RSA",
+   "flag": "🇿🇦",
+   "val": "5",
+   "img": "marx",
+   "sub": "6 matchs"
+  },
+  {
+   "rang": 3,
+   "prenom": "Robert",
+   "nom": "Baloucoune",
+   "c": "IRL",
+   "flag": "🇮🇪",
+   "val": "5",
+   "img": "baloucoune",
+   "sub": "5 matchs"
+  }
+ ],
+ "unite_court": "essais",
+ "layout": "pays"
 }

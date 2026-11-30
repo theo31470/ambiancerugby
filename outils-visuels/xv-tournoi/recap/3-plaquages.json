@@ -62,5 +62,69 @@
    "val": "99",
    "sub": "7 matchs · 88 %"
   }
- ]
+ ],
+ "joueurs": [
+  {
+   "rang": 1,
+   "prenom": "Jac",
+   "nom": "Morgan",
+   "c": "WAL",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "val": "134",
+   "img": "jac-morgan",
+   "sub": "7 matchs · 94 % de réussite"
+  },
+  {
+   "rang": 2,
+   "prenom": "Ross",
+   "nom": "Vintcent",
+   "c": "ITA",
+   "flag": "🇮🇹",
+   "val": "129",
+   "img": "vintcent",
+   "sub": "7 matchs · 91 % de réussite"
+  },
+  {
+   "rang": 3,
+   "prenom": "Dafydd",
+   "nom": "Jenkins",
+   "c": "WAL",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "val": "112",
+   "img": "jenkins",
+   "sub": "4 matchs · 98 % de réussite"
+  },
+  {
+   "rang": 4,
+   "prenom": "Harry",
+   "nom": "Wilson",
+   "c": "AUS",
+   "flag": "🇦🇺",
+   "val": "106",
+   "img": "wilson",
+   "sub": "7 matchs · 95 % de réussite"
+  },
+  {
+   "rang": 5,
+   "prenom": "James",
+   "nom": "Botham",
+   "c": "WAL",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "val": "99",
+   "img": "botham",
+   "sub": "6 matchs · 97 % de réussite"
+  },
+  {
+   "rang": 5,
+   "prenom": "Alex",
+   "nom": "Coles",
+   "c": "ENG",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "val": "99",
+   "img": "coles",
+   "sub": "7 matchs · 88 % de réussite"
+  }
+ ],
+ "unite_court": "plaquages",
+ "layout": "pays"
 }

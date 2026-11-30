@@ -62,5 +62,69 @@
    "val": "7",
    "sub": "4 matchs"
   }
- ]
+ ],
+ "joueurs": [
+  {
+   "rang": 1,
+   "prenom": "Manuel",
+   "nom": "Zuliani",
+   "c": "ITA",
+   "flag": "🇮🇹",
+   "val": "12",
+   "img": "zuliani",
+   "sub": "en seulement 4 matchs"
+  },
+  {
+   "rang": 2,
+   "prenom": "Kitione",
+   "nom": "Salawa",
+   "c": "FIJ",
+   "flag": "🇫🇯",
+   "val": "10",
+   "img": "salawa",
+   "sub": "6 matchs"
+  },
+  {
+   "rang": 2,
+   "prenom": "Ben",
+   "nom": "Gunter",
+   "c": "JPN",
+   "flag": "🇯🇵",
+   "val": "10",
+   "img": "gunter",
+   "sub": "7 matchs"
+  },
+  {
+   "rang": 4,
+   "prenom": "Jac",
+   "nom": "Morgan",
+   "c": "WAL",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "val": "7",
+   "img": "jac-morgan",
+   "sub": "7 matchs"
+  },
+  {
+   "rang": 4,
+   "prenom": "Josua",
+   "nom": "Tuisova",
+   "c": "FIJ",
+   "flag": "🇫🇯",
+   "val": "7",
+   "img": "tuisova",
+   "sub": "5 matchs"
+  },
+  {
+   "rang": 4,
+   "prenom": "Maro",
+   "nom": "Itoje",
+   "c": "ENG",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "val": "7",
+   "img": "itoje",
+   "sub": "4 matchs"
+  }
+ ],
+ "unite_court": "grattés",
+ "layout": "pays"
 }

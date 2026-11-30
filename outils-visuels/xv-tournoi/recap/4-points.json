@@ -63,5 +63,69 @@
    "val": "42",
    "sub": "21 tr"
   }
- ]
+ ],
+ "joueurs": [
+  {
+   "rang": 1,
+   "prenom": "Tomás",
+   "nom": "Albornoz",
+   "c": "ARG",
+   "flag": "🇦🇷",
+   "val": "57",
+   "img": "albornoz",
+   "sub": "20 transfo · 4 pénalités · 1 essai"
+  },
+  {
+   "rang": 2,
+   "prenom": "Sacha",
+   "nom": "Feinberg-Mngomezulu",
+   "c": "RSA",
+   "flag": "🇿🇦",
+   "val": "53",
+   "img": "feinberg",
+   "sub": "17 transfo · 3 pénalités · 2 essais"
+  },
+  {
+   "rang": 2,
+   "prenom": "Sam",
+   "nom": "Prendergast",
+   "c": "IRL",
+   "flag": "🇮🇪",
+   "val": "53",
+   "img": "prendergast",
+   "sub": "21 transfo · 2 pénalités · 1 essai"
+  },
+  {
+   "rang": 2,
+   "prenom": "Maxime",
+   "nom": "Lucu",
+   "c": "FRA",
+   "flag": "🇫🇷",
+   "val": "53",
+   "img": "lucu",
+   "sub": "18 transfo · 4 pénalités · 1 essai"
+  },
+  {
+   "rang": 5,
+   "prenom": "Fin",
+   "nom": "Smith",
+   "c": "ENG",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "val": "44",
+   "img": "fin-smith",
+   "sub": "22 transformations"
+  },
+  {
+   "rang": 6,
+   "prenom": "Sam",
+   "nom": "Costelow",
+   "c": "WAL",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "val": "42",
+   "img": "costelow",
+   "sub": "21 transformations"
+  }
+ ],
+ "unite_court": "points",
+ "layout": "pays"
 }

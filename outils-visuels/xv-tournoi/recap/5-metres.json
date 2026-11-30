@@ -63,5 +63,69 @@
    "val": "361 m",
    "sub": "34 déf. battus · 8 franch."
   }
- ]
+ ],
+ "joueurs": [
+  {
+   "rang": 1,
+   "prenom": "Théo",
+   "nom": "Attissogbe",
+   "c": "FRA",
+   "flag": "🇫🇷",
+   "val": "461",
+   "img": "attissogbe",
+   "sub": "20 défenseurs battus · 8 franchissements"
+  },
+  {
+   "rang": 2,
+   "prenom": "Blair",
+   "nom": "Murray",
+   "c": "WAL",
+   "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "val": "417",
+   "img": "murray",
+   "sub": "25 défenseurs battus · 6 franchissements"
+  },
+  {
+   "rang": 3,
+   "prenom": "Ben",
+   "nom": "Earl",
+   "c": "ENG",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "val": "398",
+   "img": "earl",
+   "sub": "18 défenseurs battus · 2 franchissements"
+  },
+  {
+   "rang": 4,
+   "prenom": "Max",
+   "nom": "Jorgensen",
+   "c": "AUS",
+   "flag": "🇦🇺",
+   "val": "385",
+   "img": "jorgensen",
+   "sub": "13 défenseurs battus · 11 franchissements"
+  },
+  {
+   "rang": 5,
+   "prenom": "Jiuta",
+   "nom": "Wainiqolo",
+   "c": "FIJ",
+   "flag": "🇫🇯",
+   "val": "368",
+   "img": "wainiqolo",
+   "sub": "45 défenseurs battus · 8 franchissements"
+  },
+  {
+   "rang": 6,
+   "prenom": "Immanuel",
+   "nom": "Feyi-Waboso",
+   "c": "ENG",
+   "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "val": "361",
+   "img": "feyi-waboso",
+   "sub": "34 défenseurs battus · 8 franchissements"
+  }
+ ],
+ "unite_court": "mètres",
+ "layout": "pays"
 }

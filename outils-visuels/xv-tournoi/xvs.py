@@ -84,12 +84,139 @@ def rows():
                 f'<span class="l" style="font-size:11px;letter-spacing:.14em;color:{TX};opacity:.65">{r.get("sub","")}</span>'
                 f'<span class="d" style="font-size:46px;color:{AC};padding-top:4px">{r["val"]}</span></div></div>')
     return out
+
+SIL = '<svg viewBox="0 0 100 100" style="width:100%;height:100%;display:block"><circle cx="50" cy="40" r="19" fill="#3a3f48"/><path d="M10 100c3-26 19-38 40-38s37 12 40 38z" fill="#3a3f48"/></svg>'
+def medal2(img, size, rank, x, y, badge=True, lead=False):
+    """médaillon générique (tête qui dépasse), rang en pastille"""
+    has = img and os.path.exists(f'{HD}/{img}.png')
+    face = f'<img src="file://{HD}/{img}.png" style="width:100%;display:block">' if has else SIL
+    iw = size * 1.12; r1 = 3 if size < 200 else 4
+    out = (f'<div class="a" style="left:{x-size*.6}px;top:{y+size*.38}px;width:{size*1.2}px;height:{size*.3}px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent);filter:blur(5px)"></div>'
+           f'<div class="a" style="left:{x-size/2}px;top:{y-size/2}px;width:{size}px;height:{size}px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#5a5f68,#262a31 55%,#121418 85%);'
+           f'box-shadow:0 0 0 {r1}px rgba(255,255,255,.95),0 0 0 {2*r1}px {AC if lead else "rgba(255,255,255,.35)"},0 16px 26px rgba(0,0,0,.7),inset 0 -12px 20px rgba(0,0,0,.5)"></div>'
+           f'<div class="a" style="left:{x-size/2}px;top:{y-size/2}px;width:{size}px;height:{size}px;clip-path:inset(-90% 0 0 0 round 0 0 50% 50%)">'
+           f'<div class="a" style="left:{(size-iw)/2}px;top:{size-iw+size*.03}px;width:{iw}px;height:{iw}px;filter:contrast(1.06) drop-shadow(0 6px 8px rgba(0,0,0,.55))">{face}</div></div>')
+    if badge:
+        b = max(34, size * .27)
+        out += (f'<div class="a d" style="left:{x-size/2-6}px;top:{y-size/2-4}px;width:{b}px;height:{b}px;border-radius:50%;background:{AC if lead else "#fff"};color:{INK};border:{3 if lead else 2}px solid {"#fff" if lead else AC};display:flex;align-items:center;justify-content:center;'
+                f'font-size:{b*.6:.0f}px;padding-top:3px;box-shadow:0 6px 14px rgba(0,0,0,.6);z-index:6">{rank}</div>')
+    return out
+def cards():
+    """A : leader en grand + 5 cartes médaillon"""
+    T = D['liste']; n = len(T); w = 976 / n; out = hero()
+    out += f'<div class="a l" style="left:52px;top:772px;font-size:12px;color:{AC};z-index:7">{D["liste_titre"]}</div>'
+    for i, r in enumerate(T):
+        cx = 52 + w * i + w / 2
+        out += (f'<div class="a" style="left:{52+w*i+6}px;top:800px;width:{w-12}px;height:440px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);'
+                f'background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border-top:2px solid rgba(255,255,255,.25)"></div>')
+        out += medal2(r.get('img'), 140, r['rang'], cx, 920)
+        out += (f'<div class="a" style="left:{cx}px;top:1012px;transform:translateX(-50%);text-align:center;z-index:7;white-space:nowrap">'
+                f'<div><span class="fl" style="font-size:22px">{r["flag"]}</span></div>'
+                f'<div class="d" style="font-size:{30 if len(r["nom"])<11 else 23}px;color:#fff;margin-top:6px">{r["nom"]}</div>'
+                f'<div class="d" style="font-size:72px;color:{AC};margin-top:14px;text-shadow:3px 3px 0 #8a8d22">{r["val"]}</div>'
+                f'<div class="l" style="font-size:10px;letter-spacing:.14em;color:{TX};opacity:.65;margin-top:10px">{r.get("sub","")}</div></div>')
+    return out
+def bars():
+    """B : classement en barres, un médaillon par joueur"""
+    P = [dict(rang=1, nom=l['nom'], flag=l['flag'], val=l['val'], img=l['img'], sub=l['sub'].split(' · ', 1)[-1]) for l in D['leaders']] + D['liste']
+    num = lambda v: float(''.join(c for c in str(v) if c.isdigit() or c == '.'))
+    mx = max(num(p['val']) for p in P); y0 = 345; step = 152; out = ''
+    for i, p in enumerate(P):
+        y = y0 + i * step; lead = p['rang'] == 1; L = 360 + 520 * num(p['val']) / mx
+        out += (f'<div class="a" style="left:150px;top:{y-44}px;width:{L}px;height:88px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))">'
+                f'<div class="a" style="inset:0;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);background:{"linear-gradient(90deg,"+AC+",#c9cf2e)" if lead else "linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,.08))"}"></div>'
+                f'<div class="a" style="left:96px;top:0;height:88px;display:flex;flex-direction:column;justify-content:center">'
+                f'<div class="d" style="font-size:38px;color:{INK if lead else "#fff"};white-space:nowrap"><span class="fl" style="font-size:24px;margin-right:8px;position:relative;top:-3px">{p["flag"]}</span>{p["nom"]}</div>'
+                f'<div class="l" style="font-size:10px;letter-spacing:.14em;color:{INK if lead else TX};opacity:.75;margin-top:6px;white-space:nowrap">{p.get("sub","")}</div></div>'
+                f'<div class="a d" style="right:40px;top:0;height:88px;display:flex;align-items:center;font-size:62px;padding-top:6px;color:{INK if lead else AC}">{p["val"]}</div></div>')
+        out += medal2(p.get('img'), 124 if lead else 112, p['rang'], 122, y, lead=lead)
+    out += f'<div class="a l" style="left:52px;top:1238px;font-size:11px;color:{TX};opacity:.6;z-index:7">{D["unite"]} · Nations Championship 2026</div>'
+    return out
+def podium():
+    """C : podium 3D pour le top 3, mini-cartes pour 4 à 6"""
+    P = [dict(rang=1, nom=l['nom'], flag=l['flag'], val=l['val'], img=l['img']) for l in D['leaders']] + D['liste']
+    top, rest = P[:3], P[3:]; out = ''
+    spots = [(540, 210, 250, 230), (250, 150, 190, 190), (830, 110, 190, 190)]  # cx, hauteur marche, largeur, taille médaillon
+    base = 880
+    for (cx, h, w, sz), p in zip(spots, top):
+        lead = p['rang'] == 1; st = base - h
+        out += (f'<div class="a" style="left:{cx-w/2}px;top:{st}px;width:{w}px;height:{h}px;background:linear-gradient(180deg,{"#3a3e22" if lead else "#2c3037"},#14161b);box-shadow:0 24px 40px rgba(0,0,0,.6);z-index:4;border-top:4px solid {AC if lead else "rgba(255,255,255,.5)"}"></div>'
+                f'<div class="a d" style="left:{cx-w/2}px;top:{st+20}px;width:{w}px;text-align:center;font-size:{h*.5:.0f}px;color:{AC if lead else "rgba(255,255,255,.85)"};z-index:5">{p["rang"]}</div>')
+        vy = st - 74; ty = vy - 54; my = ty - 14 - sz / 2
+        out += medal2(p.get('img'), sz, p['rang'], cx, my, badge=False, lead=lead)
+        out += (f'<div class="a" style="left:{cx}px;top:{ty}px;transform:translateX(-50%);z-index:7;white-space:nowrap">{tag(p["nom"], 30 if lead else 26, p["flag"])}</div>'
+                f'<div class="a d" style="left:{cx}px;top:{vy}px;transform:translateX(-50%);z-index:7;white-space:nowrap;font-size:{58 if lead else 48}px;color:{AC};text-shadow:3px 3px 0 #8a8d22">{p["val"]} <span class="l" style="font-size:12px;color:#fff;text-shadow:none;letter-spacing:.2em">{D["unite_court"]}</span></div>')
+    out += f'<div class="a l" style="left:52px;top:906px;font-size:12px;color:{AC};z-index:7">{D["liste_titre"]}</div>'
+    w = 976 / max(1, len(rest))
+    for i, r in enumerate(rest):
+        x0 = 52 + w * i
+        out += (f'<div class="a" style="left:{x0+6}px;top:932px;width:{w-12}px;height:290px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border-top:2px solid rgba(255,255,255,.25)"></div>')
+        out += medal2(r.get('img'), 130, r['rang'], x0 + w / 2, 1040)
+        out += (f'<div class="a" style="left:{x0+w/2}px;top:1126px;transform:translateX(-50%);text-align:center;z-index:7;white-space:nowrap">{tag(r["nom"], 24, r["flag"])}'
+                f'<div class="d" style="font-size:46px;color:{AC};margin-top:10px">{r["val"]}</div></div>')
+    return out
+
+NAT = {  # couleur principale, secondaire, sombre
+ 'NZL': ('#2b2d31', '#e8e8e8', '#0a0a0b'), 'FRA': ('#1f3fa8', '#e2303e', '#0a1440'), 'ENG': ('#b4142c', '#f3f1ea', '#3a0710'),
+ 'RSA': ('#0b6b3e', '#f2b632', '#042716'), 'IRL': ('#138a55', '#f4f1e6', '#05311e'), 'WAL': ('#c4102b', '#1f8f4a', '#430611'),
+ 'ITA': ('#1d5fc4', '#ffffff', '#08224d'), 'AUS': ('#c79a00', '#0a6b3a', '#3d2f00'), 'JPN': ('#c0122d', '#ffffff', '#420613'),
+ 'ARG': ('#3f86c9', '#ffffff', '#0f2c4a'), 'FIJ': ('#2f7fb8', '#ffffff', '#0b2840'), 'SCO': ('#173a7a', '#ffffff', '#07142d')}
+FLAG = {'NZL':['#0b0b0b','#ffffff','#9da3a8'],'FRA':['#1f3fa8','#ffffff','#e2303e'],'ENG':['#ffffff','#c8102e','#ffffff'],'RSA':['#007a4d','#ffb612','#0b0b0b'],
+ 'IRL':['#169b62','#ffffff','#ff883e'],'WAL':['#ffffff','#00a24a','#c8102e'],'ITA':['#009246','#ffffff','#ce2b37'],'AUS':['#ffcd00','#00843d','#ffcd00'],
+ 'JPN':['#ffffff','#bc002d','#ffffff'],'ARG':['#75aadb','#ffffff','#75aadb'],'FIJ':['#68bfe5','#ffffff','#0b0b0b'],'SCO':['#0065bd','#ffffff','#0065bd']}
+NATN = {'NZL':'Nouvelle-Zélande','FRA':'France','ENG':'Angleterre','RSA':'Afrique du Sud','IRL':'Irlande','WAL':'Pays de Galles','ITA':'Italie','AUS':'Australie','JPN':'Japon','ARG':'Argentine','FIJ':'Fidji','SCO':'Écosse'}
+def pays():
+    """lignes aux couleurs de chaque nation (façon bandeaux clubs Top 14)"""
+    J = D['joueurs']; y = 300; out = ''
+    num = lambda v: float(''.join(ch for ch in str(v) if ch.isdigit() or ch == '.'))
+    vmax = max(num(p['val']) for p in J)
+    off = 44 * (max(len(str(p['val']).replace(' ', '')) for p in J) - 1)
+    for i, p in enumerate(J):
+        lead = p['rang'] == 1; h = 168 if lead else 134; c1, c2, c3 = NAT[p['c']]
+        clip = 'clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%)'
+        out += (f'<div class="a" style="left:52px;right:44px;top:{y}px;height:{h}px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6));z-index:3">'
+                f'<div class="a" style="inset:0;{clip};overflow:hidden;background:linear-gradient(100deg,{c1} 0%,{c3} 62%,#0b0c10 100%)">'
+                # bandes diagonales aux couleurs du drapeau
+                + ''.join(f'<div class="a" style="right:{112+off+k*30}px;top:-20px;width:{w_}px;height:{h+40}px;background:{col};transform:skewX(-18deg);box-shadow:0 0 0 1px rgba(0,0,0,.15)"></div>' for k,(col,w_) in enumerate(zip(FLAG[p["c"]][::-1], (20,14,10)))) +
+                # liseré bas aux couleurs du drapeau (comme un bas de maillot)
+                f'<div class="a" style="left:0;right:0;bottom:0;height:5px;display:flex">' + ''.join(f'<div style="flex:1;background:{col}"></div>' for col in FLAG[p["c"]]) + '</div>'
+                # code pays géant en filigrane
+                f'<img class="a" src="file://{SP}/logos-nat/{p["c"].lower()}-w.png" style="right:{150+off}px;top:{-h*.45:.0f}px;height:{h*1.9:.0f}px;opacity:.13;transform:rotate(-12deg)">'
+                # reflet + biseau
+                f'<div class="a" style="inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 40%,rgba(0,0,0,.25));"></div>'
+                f'<div class="a" style="left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.35)"></div></div>'
+                + (f'<div class="a" style="inset:-3px;{clip};border:3px solid {AC};pointer-events:none"></div>' if lead else '') +
+                # écusson de la sélection
+                f'<img class="a" src="file://{SP}/logos-nat/{p["c"].lower()}{"" if p["c"] in ("FRA","ENG","RSA","ITA","ARG","JPN") else "-w"}.png" style="right:{(205 if lead else 200)+off}px;top:50%;transform:translateY(-50%);height:{h*.6:.0f}px;max-width:{h*.9:.0f}px;object-fit:contain;z-index:4;'
+                f'filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 12px rgba(255,255,255,.35)) drop-shadow(0 8px 12px rgba(0,0,0,.55))">'
+                # texte
+                f'<div class="a" style="left:{h+64}px;top:0;height:{h}px;display:flex;flex-direction:column;justify-content:center;z-index:4">'
+                f'<div class="l" style="font-size:{15 if lead else 13}px;letter-spacing:.22em;color:rgba(255,255,255,.9);white-space:nowrap"><span class="fl" style="font-size:{22 if lead else 18}px;letter-spacing:0;margin-right:10px;position:relative;top:2px">{p["flag"]}</span>{p["prenom"]}<span style="opacity:.55;font-size:10px;margin-left:12px">· {NATN[p["c"]]}</span></div>'
+                f'<div class="d" style="font-size:{(62 if lead else 50) if len(p["nom"]) < 13 else (48 if lead else 38)}px;color:#fff;margin-top:6px;white-space:nowrap;text-shadow:0 4px 12px rgba(0,0,0,.4)">{p["nom"]}</div>'
+                f'<div class="l" style="font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.75);margin-top:8px;white-space:nowrap">{p.get("sub","")}</div></div>'
+                # valeur
+                f'<div class="a" style="right:34px;top:0;height:{h}px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;z-index:4">'
+                f'<div class="d" style="font-size:{92 if lead else 70}px;color:{AC if lead else "#fff"};text-shadow:3px 3px 0 rgba(0,0,0,.35),0 8px 20px rgba(0,0,0,.45)">{p["val"]}</div>'
+                f'<div class="l" style="font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.8);margin-top:6px">{D["unite_court"]}</div></div></div>')
+        # médaillon à gauche, anneau couleur nation
+        sz = h - 26; cx = 52 + 30 + sz / 2; cy = y + h / 2
+        has = os.path.exists(f'{HD}/{p.get("img")}.png'); face = f'<img src="file://{HD}/{p.get("img")}.png" style="width:100%;display:block">' if has else SIL
+        iw = sz * 1.12
+        out += (f'<div class="a" style="left:{cx-sz/2}px;top:{cy-sz/2}px;width:{sz}px;height:{sz}px;border-radius:50%;z-index:5;background:radial-gradient(circle at 50% 28%,{c1},{c3} 80%);'
+                f'box-shadow:0 0 0 3px #fff,0 0 0 6px {AC if lead else c2},0 10px 18px rgba(0,0,0,.55),inset 0 -10px 18px rgba(0,0,0,.45)"></div>'
+                f'<div class="a" style="left:{cx-sz/2}px;top:{cy-sz/2}px;width:{sz}px;height:{sz}px;z-index:6;clip-path:inset(-90% 0 0 0 round 0 0 50% 50%)">'
+                f'<div class="a" style="left:{(sz-iw)/2}px;top:{sz-iw+sz*.03}px;width:{iw}px;height:{iw}px;filter:contrast(1.06) drop-shadow(0 6px 8px rgba(0,0,0,.55))">{face}</div></div>'
+                f'<div class="a d" style="left:{cx-sz/2-10}px;top:{cy-sz/2-8}px;width:{40 if lead else 34}px;height:{40 if lead else 34}px;border-radius:50%;background:{AC if lead else "#fff"};color:{INK};display:flex;align-items:center;justify-content:center;'
+                f'font-size:{24 if lead else 20}px;padding-top:3px;box-shadow:0 4px 10px rgba(0,0,0,.6);z-index:8">{p["rang"]}</div>')
+        y += h + 14
+    return out
 def foot():
     return (f'<div class="a" style="left:52px;right:52px;top:1288px;height:46px;display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;z-index:11">'
             f'<span class="d" style="font-size:26px">Nations Championship <span style="color:{AC}">2026</span></span><img src="file://{R}/public/logo-blanc.png" style="height:44px;width:80px;object-fit:contain">'
             f'<span class="d" style="font-size:26px;text-align:right">@ambiance<span style="color:{AC}">rugby</span></span></div>')
 POST = ('<div class="a" style="inset:0;background:radial-gradient(110% 80% at 50% 55%,transparent 55%,rgba(0,0,0,.6));z-index:8;pointer-events:none"></div>')
-PAGE = f'<div class="p">{backdrop()}{ghost()}{title()}{hero()}{rows()}{foot()}{POST}</div>'
+BODY = {'cartes': cards, 'barres': bars, 'podium': podium, 'pays': pays}.get(D.get('layout'), lambda: hero() + rows())()
+PAGE = f'<div class="p">{backdrop()}{ghost()}{title()}{BODY}{foot()}{POST}</div>'
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as pw:
