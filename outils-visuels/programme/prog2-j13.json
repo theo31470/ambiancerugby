@@ -1,0 +1,208 @@
+{
+ "theme": {
+  "cadre": "#1c3f94",
+  "accent": "#6cc4ff",
+  "panneau": "#121419"
+ },
+ "comp": "Pro D2",
+ "journee": "13e journée",
+ "clubs": {
+  "bo": {
+   "nom": "Biarritz",
+   "abr": "BO",
+   "c1": "#c8102e",
+   "rang": 10,
+   "pts": 28,
+   "forme": "DVDVD",
+   "logo": "bo-w"
+  },
+  "pr": {
+   "nom": "Provence",
+   "abr": "PR",
+   "c1": "#3a3a3a",
+   "rang": 2,
+   "pts": 46,
+   "forme": "VNVDV"
+  },
+  "asbh": {
+   "nom": "Béziers",
+   "abr": "ASBH",
+   "c1": "#d50032",
+   "rang": 15,
+   "pts": 11,
+   "forme": "DDDDD"
+  },
+  "cab": {
+   "nom": "Brive",
+   "abr": "CAB",
+   "c1": "#2a2a2a",
+   "rang": 4,
+   "pts": 35,
+   "forme": "DVVDV"
+  },
+  "uson": {
+   "nom": "Nevers",
+   "abr": "USON",
+   "c1": "#e0b400",
+   "rang": 16,
+   "pts": 8,
+   "forme": "DDDVD"
+  },
+  "usd": {
+   "nom": "Dax",
+   "abr": "USD",
+   "c1": "#e30613",
+   "rang": 12,
+   "pts": 25,
+   "forme": "DNDVD"
+  },
+  "usm": {
+   "nom": "Montauban",
+   "abr": "USM",
+   "c1": "#0b7a3b",
+   "rang": 9,
+   "pts": 29,
+   "forme": "VVDVD"
+  },
+  "vrdr": {
+   "nom": "Valence Romans",
+   "abr": "VRDR",
+   "c1": "#b5121b",
+   "rang": 5,
+   "pts": 32,
+   "forme": "VDVVV"
+  },
+  "nice": {
+   "nom": "Nice",
+   "abr": "SN",
+   "c1": "#c8102e",
+   "rang": 13,
+   "pts": 21,
+   "forme": "DVVDD"
+  },
+  "col": {
+   "nom": "Colomiers",
+   "abr": "COL",
+   "c1": "#0072bc",
+   "rang": 11,
+   "pts": 27,
+   "forme": "DVVDV"
+  },
+  "sa": {
+   "nom": "Aurillac",
+   "abr": "SA",
+   "c1": "#e30613",
+   "rang": 7,
+   "pts": 30,
+   "forme": "VDVVD"
+  },
+  "saxv": {
+   "nom": "Soyaux-Angoulême",
+   "abr": "SAXV",
+   "c1": "#6b2d6b",
+   "rang": 6,
+   "pts": 30,
+   "forme": "VDVDV"
+  },
+  "uso": {
+   "nom": "Oyonnax",
+   "abr": "USO",
+   "c1": "#c8102e",
+   "rang": 1,
+   "pts": 47,
+   "forme": "DVDVV"
+  },
+  "fcg": {
+   "nom": "Grenoble",
+   "abr": "FCG",
+   "c1": "#c8102e",
+   "rang": 3,
+   "pts": 39,
+   "forme": "VVDVV"
+  },
+  "rcn": {
+   "nom": "Narbonne",
+   "abr": "RCN",
+   "c1": "#ff7f00",
+   "rang": 14,
+   "pts": 16,
+   "forme": "VDDDD"
+  },
+  "sua": {
+   "nom": "Agen",
+   "abr": "SUA",
+   "c1": "#1f3a7a",
+   "rang": 8,
+   "pts": 30,
+   "forme": "VDVDV"
+  }
+ },
+ "photo": "/mnt/user-data/attachments/a6b2b622-e6d0-5a98-aff0-9617e70986bb/747af00f-image.jpg",
+ "photo_pos": "58% 50%",
+ "row_h": 105,
+ "jours": [
+  {
+   "jour": "Jeudi 3 décembre",
+   "matchs": [
+    {
+     "dom": "bo",
+     "ext": "pr",
+     "heure": "21H00",
+     "tv": "Canal+ Sport"
+    }
+   ]
+  },
+  {
+   "jour": "Vendredi 4 décembre",
+   "matchs": [
+    {
+     "dom": "asbh",
+     "ext": "cab",
+     "heure": "19H00",
+     "tv": "Canal+ Sport"
+    },
+    {
+     "dom": "uson",
+     "ext": "usd",
+     "heure": "19H30",
+     "tv": "Canal+ Live"
+    },
+    {
+     "dom": "usm",
+     "ext": "vrdr",
+     "heure": "19H30",
+     "tv": "Canal+ Live"
+    },
+    {
+     "dom": "nice",
+     "ext": "col",
+     "heure": "19H30",
+     "tv": "Canal+ Live"
+    },
+    {
+     "dom": "sa",
+     "ext": "saxv",
+     "heure": "19H30",
+     "tv": "Canal+ Live"
+    },
+    {
+     "dom": "uso",
+     "ext": "fcg",
+     "heure": "21H00",
+     "tv": "Canal+ Sport"
+    },
+    {
+     "dom": "rcn",
+     "ext": "sua",
+     "heure": "21H00",
+     "tv": "Canal+ Live"
+    }
+   ]
+  }
+ ],
+ "logos_blancs": [
+  "usd",
+  "sua",
+  "pr"
+ ]
+}
