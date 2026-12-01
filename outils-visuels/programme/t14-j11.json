@@ -11,7 +11,24 @@
    "#3b2a0c"
   ],
   "paillettes": true,
-  "ghost": "top14"
+  "ghost": "top14",
+  "eclats_titre": [
+   [
+    596,
+    166,
+    24
+   ],
+   [
+    248,
+    220,
+    16
+   ],
+   [
+    429,
+    152,
+    12
+   ]
+  ]
  },
  "comp": "Top 14",
  "journee": "11e journée",

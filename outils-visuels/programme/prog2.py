@@ -122,10 +122,10 @@ def sparkles():
     rnd = random.Random(9); c = rgb(AC); out = ''
     side = (PX + PW + 10, 1075) if FLIP else (5, PX - 10)
     # quelques éclats sur le cadre doré
-    for x, y, z in [(PX + PW - 3, PY + 110, 30), (PX + 4, PY + 470, 20), (PX + PW - 3, PY + 900, 24), (PX + 170, PY + PH - 3, 22), (PX + PW - 150, PY + 3, 18), (PX + 3, PY + 60, 16), (PX + PW - 3, PY + PH - 120, 18), (PX + 4, PY + 1050, 14)]:
+    for x, y, z in [(PX + PW - 3, PY + 110, 26), (PX + 4, PY + 620, 18), (PX + 170, PY + PH - 3, 20)] + T.get('eclats_titre', []):
         out += star(x, y, z, .95)
     # légère poussière sur le panneau
-    for _ in range(30):
+    for _ in range(10):
         x = rnd.randint(PX + 20, PX + PW - 20); y = rnd.randint(PY + 20, PY + PH - 20); z = rnd.choice([2, 2, 3])
         out += f'<div class="a" style="left:{x}px;top:{y}px;width:{z}px;height:{z}px;border-radius:50%;background:#fff3cf;opacity:{rnd.uniform(.25,.6):.2f};box-shadow:0 0 6px rgba({c},.8);z-index:8"></div>'
     return out
