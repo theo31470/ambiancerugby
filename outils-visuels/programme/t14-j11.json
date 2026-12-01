@@ -1,0 +1,150 @@
+{
+ "theme": {
+  "cadre": "#b8913f",
+  "accent": "#e9c46a",
+  "panneau": "#0f0d0a",
+  "fond": "#0b0907",
+  "cadre_grad": "linear-gradient(135deg,#fff1c4 0%,#c9a24e 16%,#6b4f1d 48%,#c9a24e 80%,#fff1c4 100%)",
+  "titre_grad": "linear-gradient(180deg,#fff6dc 0%,#f3d58c 40%,#b88a2e 52%,#f6dfa0 70%,#fff3cf 100%)",
+  "relief": [
+   "#8a6420",
+   "#3b2a0c"
+  ],
+  "paillettes": true,
+  "ghost": "top14"
+ },
+ "comp": "Top 14",
+ "journee": "11e journée",
+ "flip": true,
+ "logos_dir": "/tmp/claude-0/-home-claude/a6b2b622-e6d0-5a98-aff0-9617e70986bb/scratchpad/clubs",
+ "clubs": {
+  "st": {
+   "nom": "Toulouse",
+   "abr": "ST",
+   "c1": "#c8102e"
+  },
+  "r92": {
+   "nom": "Racing 92",
+   "abr": "R92",
+   "c1": "#4fa3dc"
+  },
+  "mhr": {
+   "nom": "Montpellier",
+   "abr": "MHR",
+   "c1": "#1d4f91"
+  },
+  "sr": {
+   "nom": "La Rochelle",
+   "abr": "SR",
+   "c1": "#e8c100"
+  },
+  "rcv": {
+   "nom": "Vannes",
+   "abr": "RCV",
+   "c1": "#1c3f7a"
+  },
+  "bay": {
+   "nom": "Bayonne",
+   "abr": "BAY",
+   "c1": "#5fa8dc"
+  },
+  "usap": {
+   "nom": "Perpignan",
+   "abr": "USAP",
+   "c1": "#d9a400"
+  },
+  "asm": {
+   "nom": "Clermont",
+   "abr": "ASM",
+   "c1": "#e8c600"
+  },
+  "co": {
+   "nom": "Castres",
+   "abr": "CO",
+   "c1": "#1b4fa0"
+  },
+  "lou": {
+   "nom": "Lyon",
+   "abr": "LOU",
+   "c1": "#c8102e"
+  },
+  "sp": {
+   "nom": "Pau",
+   "abr": "SP",
+   "c1": "#0a6b3a"
+  },
+  "sfp": {
+   "nom": "Stade Français",
+   "abr": "SFP",
+   "c1": "#e0388f"
+  },
+  "rct": {
+   "nom": "Toulon",
+   "abr": "RCT",
+   "c1": "#c8102e"
+  },
+  "ubb": {
+   "nom": "Bordeaux-Bègles",
+   "abr": "UBB",
+   "c1": "#7a1f4a"
+  }
+ },
+ "photo": "/home/claude/gfx/photo-asm-rct.jpg",
+ "photo_pos": "50% 50%",
+ "row_h": 118,
+ "logos_blancs": [],
+ "jours": [
+  {
+   "jour": "Samedi 5 décembre",
+   "matchs": [
+    {
+     "dom": "st",
+     "ext": "r92",
+     "heure": "14H30",
+     "tv": "Canal+ Sport 360"
+    },
+    {
+     "dom": "mhr",
+     "ext": "sr",
+     "heure": "16H35",
+     "tv": "Canal+ Sport"
+    },
+    {
+     "dom": "rcv",
+     "ext": "bay",
+     "heure": "16H35",
+     "tv": "Canal+ Live"
+    },
+    {
+     "dom": "usap",
+     "ext": "asm",
+     "heure": "16H35",
+     "tv": "Canal+ Live"
+    },
+    {
+     "dom": "co",
+     "ext": "lou",
+     "heure": "16H35",
+     "tv": "Canal+ Live"
+    },
+    {
+     "dom": "sp",
+     "ext": "sfp",
+     "heure": "21H00",
+     "tv": "Canal+"
+    }
+   ]
+  },
+  {
+   "jour": "Dimanche 6 décembre",
+   "matchs": [
+    {
+     "dom": "rct",
+     "ext": "ubb",
+     "heure": "21H05",
+     "tv": "Canal+"
+    }
+   ]
+  }
+ ]
+}
