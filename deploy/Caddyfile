@@ -1,0 +1,5 @@
+# SITE_DOMAIN=":80" pour tester par l'adresse IP, puis "ambiance-rugby.fr, www.ambiance-rugby.fr" (HTTPS automatique)
+{$SITE_DOMAIN::80} {
+	encode zstd gzip
+	reverse_proxy app:3000
+}
