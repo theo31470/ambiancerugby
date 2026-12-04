@@ -1,0 +1,242 @@
+{
+ "theme": {
+  "cadre": "#1c3f94",
+  "accent": "#6cc4ff",
+  "panneau": "#121419"
+ },
+ "comp": "Pro D2",
+ "journee": "13e journée",
+ "clubs": {
+  "bo": {
+   "nom": "Biarritz",
+   "abr": "BO",
+   "c1": "#c8102e",
+   "rang": 10,
+   "pts": 28,
+   "forme": "DVDVD",
+   "logo": "bo-w"
+  },
+  "pr": {
+   "nom": "Provence",
+   "abr": "PR",
+   "c1": "#3a3a3a",
+   "rang": 2,
+   "pts": 46,
+   "forme": "VNVDV"
+  },
+  "asbh": {
+   "nom": "Béziers",
+   "abr": "ASBH",
+   "c1": "#d50032",
+   "rang": 15,
+   "pts": 11,
+   "forme": "DDDDD"
+  },
+  "cab": {
+   "nom": "Brive",
+   "abr": "CAB",
+   "c1": "#2a2a2a",
+   "rang": 4,
+   "pts": 35,
+   "forme": "DVVDV"
+  },
+  "uson": {
+   "nom": "Nevers",
+   "abr": "USON",
+   "c1": "#e0b400",
+   "rang": 16,
+   "pts": 8,
+   "forme": "DDDVD"
+  },
+  "usd": {
+   "nom": "Dax",
+   "abr": "USD",
+   "c1": "#e30613",
+   "rang": 12,
+   "pts": 25,
+   "forme": "DNDVD"
+  },
+  "usm": {
+   "nom": "Montauban",
+   "abr": "USM",
+   "c1": "#0b7a3b",
+   "rang": 9,
+   "pts": 29,
+   "forme": "VVDVD"
+  },
+  "vrdr": {
+   "nom": "Valence Romans",
+   "abr": "VRDR",
+   "c1": "#b5121b",
+   "rang": 5,
+   "pts": 32,
+   "forme": "VDVVV"
+  },
+  "nice": {
+   "nom": "Nice",
+   "abr": "SN",
+   "c1": "#c8102e",
+   "rang": 13,
+   "pts": 21,
+   "forme": "DVVDD"
+  },
+  "col": {
+   "nom": "Colomiers",
+   "abr": "COL",
+   "c1": "#0072bc",
+   "rang": 11,
+   "pts": 27,
+   "forme": "DVVDV"
+  },
+  "sa": {
+   "nom": "Aurillac",
+   "abr": "SA",
+   "c1": "#e30613",
+   "rang": 7,
+   "pts": 30,
+   "forme": "VDVVD"
+  },
+  "saxv": {
+   "nom": "Soyaux-Angoulême",
+   "abr": "SAXV",
+   "c1": "#6b2d6b",
+   "rang": 6,
+   "pts": 30,
+   "forme": "VDVDV"
+  },
+  "uso": {
+   "nom": "Oyonnax",
+   "abr": "USO",
+   "c1": "#c8102e",
+   "rang": 1,
+   "pts": 47,
+   "forme": "DVDVV"
+  },
+  "fcg": {
+   "nom": "Grenoble",
+   "abr": "FCG",
+   "c1": "#c8102e",
+   "rang": 3,
+   "pts": 39,
+   "forme": "VVDVV"
+  },
+  "rcn": {
+   "nom": "Narbonne",
+   "abr": "RCN",
+   "c1": "#ff7f00",
+   "rang": 14,
+   "pts": 16,
+   "forme": "VDDDD"
+  },
+  "sua": {
+   "nom": "Agen",
+   "abr": "SUA",
+   "c1": "#1f3a7a",
+   "rang": 8,
+   "pts": 30,
+   "forme": "VDVDV"
+  }
+ },
+ "photo": "/home/claude/atelier/prod2/photo-danglot.jpg",
+ "photo_pos": "58% 50%",
+ "row_h": 105,
+ "jours": [
+  {
+   "jour": "Jeudi 3 décembre",
+   "matchs": [
+    {
+     "dom": "bo",
+     "ext": "pr",
+     "heure": "",
+     "score": [
+      36,
+      13
+     ],
+     "tv": "4 essais à 1"
+    }
+   ]
+  },
+  {
+   "jour": "Vendredi 4 décembre",
+   "matchs": [
+    {
+     "dom": "asbh",
+     "ext": "cab",
+     "heure": "",
+     "score": [
+      8,
+      17
+     ],
+     "tv": "1 essai à 2"
+    },
+    {
+     "dom": "sa",
+     "ext": "saxv",
+     "heure": "",
+     "score": [
+      51,
+      17
+     ],
+     "tv": "7 essais à 2"
+    },
+    {
+     "dom": "usm",
+     "ext": "vrdr",
+     "heure": "",
+     "score": [
+      40,
+      33
+     ],
+     "tv": "6 essais à 5"
+    },
+    {
+     "dom": "uson",
+     "ext": "usd",
+     "heure": "",
+     "score": [
+      53,
+      24
+     ],
+     "tv": "7 essais à 4"
+    },
+    {
+     "dom": "nice",
+     "ext": "col",
+     "heure": "",
+     "score": [
+      39,
+      34
+     ],
+     "tv": "6 essais à 5"
+    },
+    {
+     "dom": "rcn",
+     "ext": "sua",
+     "heure": "",
+     "score": [
+      21,
+      46
+     ],
+     "tv": "3 essais à 6"
+    },
+    {
+     "dom": "uso",
+     "ext": "fcg",
+     "heure": "",
+     "score": [
+      61,
+      5
+     ],
+     "tv": "8 essais à 1"
+    }
+   ]
+  }
+ ],
+ "logos_blancs": [
+  "usd",
+  "sua",
+  "pr"
+ ],
+ "titre": "Résultats",
+ "script": "Les"
+}

@@ -59,6 +59,7 @@ def ROWBG(L, Rr):
         return 'linear-gradient(180deg,#1b1813,#0c0b09)'
     return f'linear-gradient(90deg,rgba({rgb(C[L]["c1"])},.62),rgba({rgb(C[L]["c1"])},.18) 34%,rgba(255,255,255,.03) 50%,rgba({rgb(C[Rr]["c1"])},.18) 66%,rgba({rgb(C[Rr]["c1"])},.62))'
 def row(m, h, idx):
+    sc = m.get('score'); dimL = sc and sc[0] < sc[1]; dimR = sc and sc[1] < sc[0]
     L, Rr = m['dom'], m['ext']; nm = lambda k: C[k]['nom']
     fs = lambda k: 26 if len(nm(k)) <= 9 else 22
     br = lambda k: nm(k).replace('-', '-<br>').replace(' ', '<br>') if len(nm(k)) > 9 else nm(k)
@@ -71,12 +72,12 @@ def row(m, h, idx):
             f'<div class="a" style="left:0;top:6px;bottom:6px;width:5px;border-radius:6px 0 0 6px;background:{C[L]["c1"]}"></div>'
             f'<div class="a" style="right:0;top:6px;bottom:6px;width:5px;border-radius:0 6px 6px 0;background:{C[Rr]["c1"]}"></div>'
             f'<div class="a" style="left:14px;top:{(h-66)/2}px">{logo(L, 66)}</div>'
-            f'<div class="a" style="left:92px;top:0;height:{h}px;width:150px;display:flex;flex-direction:column;justify-content:center"><div class="d" style="font-size:{fs(L)}px;padding-top:4px;line-height:.95;text-shadow:0 3px 8px rgba(0,0,0,.5)">{br(L)}</div></div>'
+            f'<div class="a" style="left:92px;top:0;height:{h}px;width:150px;display:flex;flex-direction:column;justify-content:center"><div class="d" style="font-size:{fs(L)}px;padding-top:4px;line-height:.95;text-shadow:0 3px 8px rgba(0,0,0,.5);opacity:{.55 if dimL else 1}">{br(L)}</div></div>'
             f'<div class="a" style="left:{W/2-80}px;top:0;width:160px;height:{h}px;display:flex;flex-direction:column;align-items:center;justify-content:center">'
             f'<div class="a" style="left:0;top:{h*.28:.0f}px;bottom:{h*.28:.0f}px;width:1px;background:rgba(255,255,255,.14)"></div><div class="a" style="right:0;top:{h*.28:.0f}px;bottom:{h*.28:.0f}px;width:1px;background:rgba(255,255,255,.14)"></div>'
-            f'<div class="d" style="font-size:54px;letter-spacing:.01em;text-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 20px rgba(0,0,0,.5)">{m["heure"][:2]}<span style="font-size:30px;color:{AC};margin:0 2px;position:relative;top:-14px">H</span>{m["heure"][3:]}</div>'
+            + (f'<div class="d" style="font-size:52px;letter-spacing:.01em;white-space:nowrap;text-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 20px rgba(0,0,0,.5)"><span style="opacity:{1 if sc[0]>=sc[1] else .45}">{sc[0]}</span><span style="font-size:30px;color:{AC};margin:0 6px;position:relative;top:-10px">–</span><span style="opacity:{1 if sc[1]>=sc[0] else .45}">{sc[1]}</span></div>' if sc else f'<div class="d" style="font-size:54px;letter-spacing:.01em;text-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 20px rgba(0,0,0,.5)">{m["heure"][:2]}<span style="font-size:30px;color:{AC};margin:0 2px;position:relative;top:-14px">H</span>{m["heure"][3:]}</div>') +
             f'<div class="l" style="font-size:8px;letter-spacing:.2em;color:#fff;margin-top:8px;padding:4px 8px 3px;border:1px solid rgba({rgb(AC)},.55);border-radius:20px;background:rgba({rgb(AC)},.10)">{m.get("tv", "")}</div></div>'
-            f'<div class="a" style="right:92px;top:0;height:{h}px;width:150px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right"><div class="d" style="font-size:{fs(Rr)}px;padding-top:4px;line-height:.95;text-shadow:0 3px 8px rgba(0,0,0,.5)">{br(Rr)}</div></div>'
+            f'<div class="a" style="right:92px;top:0;height:{h}px;width:150px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right"><div class="d" style="font-size:{fs(Rr)}px;padding-top:4px;line-height:.95;text-shadow:0 3px 8px rgba(0,0,0,.5);opacity:{.55 if dimR else 1}">{br(Rr)}</div></div>'
             f'<div class="a" style="right:14px;top:{(h-66)/2}px">{logo(Rr, 66)}</div></div>')
 def screws():
     s = lambda x, y: (f'<div class="a" style="left:{x}px;top:{y}px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6ebf2,#7d8796 60%,#3a414d);'
@@ -91,9 +92,9 @@ def panel():
     # en-tête
     out += (f'<div class="a" style="left:{PX}px;width:{PW}px;top:{PY+44}px;text-align:center;z-index:4"><span class="l" style="font-size:11px;color:#fff;padding:6px 14px 5px;border-radius:20px;border:1px solid rgba({rgb(AC)},.5);background:rgba({rgb(AC)},.12)">{D["comp"]} · <span style="color:{AC}">{D["journee"]}</span></span></div>'
             f'<div class="a" style="left:{PX}px;width:{PW}px;top:{PY+96}px;text-align:center;z-index:4"><div style="position:relative;display:inline-block;padding-left:18px">'
-            f'<span style="position:absolute;left:-26px;top:-34px;font-family:Shrik;font-size:62px;color:{AC};transform:rotate(-10deg);text-shadow:0 4px 0 {RL[1]},0 8px 16px rgba(0,0,0,.6);z-index:2">Le</span>'
+            f'<span style="position:absolute;left:-26px;top:-34px;font-family:Shrik;font-size:62px;color:{AC};transform:rotate(-10deg);text-shadow:0 4px 0 {RL[1]},0 8px 16px rgba(0,0,0,.6);z-index:2">{D.get("script", "Le")}</span>'
             f'<span class="d" style="display:inline-block;font-size:100px;letter-spacing:.005em;transform:skewX(-7deg);background:{TG};-webkit-background-clip:text;color:transparent;'
-            f'filter:drop-shadow(3px 3px 0 {RL[0]}) drop-shadow(3px 3px 0 {RL[1]}) drop-shadow(0 12px 18px rgba(0,0,0,.6));padding-top:.12em">Programme</span></div></div>'
+            f'filter:drop-shadow(3px 3px 0 {RL[0]}) drop-shadow(3px 3px 0 {RL[1]}) drop-shadow(0 12px 18px rgba(0,0,0,.6));padding-top:.12em">{D.get("titre", "Programme")}</span></div></div>'
             f'<div class="a" style="left:{PX+28}px;right:{1080-PX-PW+28}px;top:{PY+232}px;height:2px;background:linear-gradient(90deg,transparent,rgba({rgb(AC)},.7),transparent);z-index:4"></div>')
     y = PY + 248; rh = D.get('row_h', 96); k = 0
     for day in D['jours']:
