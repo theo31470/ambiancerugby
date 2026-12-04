@@ -83,17 +83,21 @@ BG=(f'<div class="a" style="inset:0;background:radial-gradient(70% 40% at 50% 0%
  + ''.join(f'<div class="a" style="left:0;right:0;top:{i}px;height:1px;background:rgba(255,255,255,.018)"></div>' for i in range(0,1350,4))
  + f'<div class="a d" style="right:-60px;top:150px;font-size:980px;color:transparent;-webkit-text-stroke:3px rgba(209,174,102,.16);letter-spacing:-.04em">{DATA["num"]}</div>'
  + DUST)
-title={'prog':'Le programme','result':'Les résultats','ff':'Face-à-face','duel':'','forces':''}[MODE]
+title={'prog':'Le programme','prog2':'Le programme','result':'Les résultats','ff':'Face-à-face','duel':'','forces':''}[MODE]
 HDR=(f'<div class="a" style="left:0;right:0;top:46px;display:flex;justify-content:center;align-items:center;gap:18px">'
  f'<span style="height:1.5px;width:120px;background:linear-gradient(90deg,transparent,{GO})"></span><span class="d g" style="font-size:44px;letter-spacing:.08em">Top 14</span>'
  f'<span class="l" style="font-size:13px;color:{CRE}">{DATA["titre"]}</span><span style="height:1.5px;width:120px;background:linear-gradient(270deg,transparent,{GO})"></span></div>'
  f'<div class="a d g" style="left:0;right:0;top:84px;padding-top:28px;text-align:center;font-size:150px;letter-spacing:.005em">{title}</div>'
 )
 body=''
-DEEP={'lou':'112,12,40','st':'92,10,30','asm':'22,50,140','rct':'118,10,36'}
+DEEP={'lou':'112,12,40','st':'92,10,30','asm':'22,50,140','rct':'118,10,36','r92':'30,66,130','ubb':'72,16,48','sp':'4,56,28','sfp':'110,10,70'}
 CB={'lou':dict(a='#e0102f',b='#14080b',pat="repeating-linear-gradient(135deg,rgba(0,0,0,.55) 0 34px,transparent 34px 68px)"),
     'st':dict(a='#b80d28',b='#0c0b0d',pat="repeating-linear-gradient(180deg,rgba(220,20,50,.55) 0 10px,transparent 10px 36px)",base='#141216'),
     'asm':dict(a='#f7c600',b='#1d3a8f',pat="repeating-linear-gradient(180deg,rgba(18,40,120,.75) 0 26px,transparent 26px 92px)"),
+    'r92':dict(a='#7fb2e5',b='#1d4a8f',pat="repeating-linear-gradient(180deg,rgba(255,255,255,.35) 0 22px,transparent 22px 74px)"),
+    'ubb':dict(a='#a8336a',b='#3a0f22',pat="repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0 26px,transparent 26px 92px)"),
+    'sp':dict(a='#0d7a40',b='#053a1d',pat="repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0 26px,transparent 26px 92px)"),
+    'sfp':dict(a='#e5007e',b='#0b1d5a',pat="repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 30px,transparent 30px 64px)"),
     'rct':dict(a='#d50c2f',b='#0b0b0b',pat="repeating-conic-gradient(from 0deg at 50% -10%,rgba(0,0,0,.45) 0 4deg,transparent 4deg 9deg)")}
 def clubbg(k,w,side):
     d=CB[k]; a,b=d['a'],d['b']; base=d.get('base',a)
@@ -113,6 +117,43 @@ if MODE=='prog':
     body+=label(842,'Les affiches','Prime time')
     body+=affiche(56,892,474,330,sat[5],'Samedi soir','21h00')+affiche(550,892,474,330,sun[0],'Dimanche soir','21h05')
     end=1222
+elif MODE=='prog2':
+    CX,CW=212,812
+    def tline(y,h,t,sub):
+        return (f'<div class="a" style="left:40px;width:150px;top:{y}px;height:{h}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">'
+                f'<span class="d g" style="font-size:54px;letter-spacing:.01em">{t}</span>'
+                f'<span class="l" style="font-size:11px;color:rgba(244,233,220,.7);letter-spacing:.28em">{sub}</span></div>'
+                f'<div class="a" style="left:{CX-13}px;top:{y+h/2-5}px;width:10px;height:10px;transform:rotate(45deg);background:linear-gradient({GOL},{GO});box-shadow:0 0 10px {GO}"></div>')
+    def nm(n,al,fs,mw):
+        return f'<span class="d fit" style="font-size:{fs}px;color:#fff;white-space:nowrap;max-width:{mw}px;overflow:visible;text-align:{al};text-shadow:0 3px 10px rgba(0,0,0,.6)">{n}</span>'
+    def r2(y,h,m,bs,fs):
+        a,b=m['a'],m['b']; mw=CW/2-24-bs-18-40
+        return (f'<div class="card" style="left:{CX}px;top:{y}px;width:{CW}px;height:{h}px">{glow(a,"l",.42)}{glow(b,"r",.42)}{fx(a,"l",22+bs/2,h/2,CW,h,.8)}{fx(b,"r",CW-22-bs/2,h/2,CW,h,.8)}'
+                f'<div class="a" style="left:22px;top:0;height:{h}px;display:flex;align-items:center;gap:18px">{badge(a,bs)}{nm(C[a][0],"left",fs,mw)}</div>'
+                f'<div class="a" style="right:22px;top:0;height:{h}px;display:flex;align-items:center;gap:18px;flex-direction:row-reverse">{badge(b,bs)}{nm(C[b][0],"right",fs,mw)}</div>'
+                f'<div class="a d g" style="left:50%;top:50%;transform:translate(-50%,-46%);font-size:{h*.30:.0f}px">vs</div></div>')
+    def a2(y,h,m):
+        a,b=m['a'],m['b']; ca,cb=C[a][2],C[b][2]; bs=118; mw=CW/2-24-bs-16-46
+        return (f'<div class="card" style="left:{CX}px;top:{y}px;width:{CW}px;height:{h}px;box-shadow:0 30px 50px -12px rgba(0,0,0,.95),0 0 40px rgba(209,174,102,.25),inset 0 0 0 2.5px {GO},inset 0 1px 0 rgba(255,240,200,.5)">'
+                f'<div class="a" style="inset:0;clip-path:polygon(0 0,53% 0,47% 100%,0 100%);background:linear-gradient(100deg,{ca},#0a0907 95%);opacity:.8"></div>'
+                f'<div class="a" style="inset:0;clip-path:polygon(53% 0,100% 0,100% 100%,47% 100%);background:linear-gradient(260deg,{cb},#0a0907 95%);opacity:.8"></div>'
+                f'{fx(a,"l",24+bs/2,h/2,CW,h,1.0)}{fx(b,"r",CW-24-bs/2,h/2,CW,h,1.0)}'
+                f'<div class="a" style="inset:0;clip-path:polygon(52.6% 0,53.4% 0,47.4% 100%,46.6% 100%);background:linear-gradient({GOL},{GO},{GOD})"></div>'
+                f'<div class="a" style="left:24px;top:0;height:{h}px;display:flex;align-items:center;gap:16px">{badge(a,bs)}{nm(C[a][0],"left",46,mw)}</div>'
+                f'<div class="a" style="right:24px;top:0;height:{h}px;display:flex;align-items:center;gap:16px;flex-direction:row-reverse">{badge(b,bs)}{nm(C[b][0],"right",46,mw)}</div>'
+                f'<div class="a" style="left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#1b1813,#070605);box-shadow:inset 0 0 0 2px {GO},0 0 18px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center"><span class="d g" style="font-size:30px;padding-top:3px">vs</span></div>'
+                '</div>')
+    J=DATA['jours']; sat,sun=J[0]['matchs'],J[1]['matchs']
+    body+=label(284,J[0]['label'],'')
+    seg=lambda y0,y1: f'<div class="a" style="left:{CX-9}px;top:{y0}px;width:2px;height:{y1-y0}px;background:linear-gradient(transparent,{GOD} 10%,{GO} 50%,{GOD} 90%,transparent);opacity:.7"></div>'
+    body+=seg(336,968)+seg(1046,1196)
+    body+=tline(338,104,sat[0]['h'],'Ouverture')+r2(338,104,sat[0],78,40)
+    body+=tline(456,350,sat[1]['h'],'Multiplex')
+    for i,m in enumerate(sat[1:5]): body+=r2(456+i*90,80,m,60,34)
+    body+=tline(820,150,sat[5]['h'],'Prime time')+a2(820,150,sat[5])
+    body+=label(996,J[1]['label'],'')
+    body+=tline(1048,150,sun[0]['h'],'Clôture')+a2(1048,150,sun[0])
+    end=1200
 elif MODE=='forces':
     A,B=DATA['a'],DATA['b']
     def col(T,side):
@@ -144,7 +185,7 @@ elif MODE=='duel':
     def half(T,side):
         k=T['k']; c1,c2=C[k][2],C[k][3]; x0=0 if side=='l' else 545; w=535
         rk=T['rang']; num=rk.rstrip('erE'); suf=rk[len(num):]
-        dots=''.join(f'<span style="display:inline-block;width:40px;height:40px;border-radius:50%;margin:0 6px;background:radial-gradient(circle at 35% 30%,{"#7dffa8,#1fbf5a" if r=="V" else "#ff8a94,#d9253a"});box-shadow:0 0 14px {"rgba(40,220,110,.6)" if r=="V" else "rgba(240,50,70,.6)"},0 4px 8px rgba(0,0,0,.6)"></span>' for r in T['forme'])
+        dots=''.join(f'<span style="display:inline-block;width:40px;height:40px;border-radius:50%;margin:0 6px;background:radial-gradient(circle at 35% 30%,{"#7dffa8,#1fbf5a" if r=="V" else ("#e9ecf1,#9aa1ad" if r=="N" else "#ff8a94,#d9253a")});box-shadow:0 0 14px {"rgba(40,220,110,.6)" if r=="V" else ("rgba(200,205,215,.5)" if r=="N" else "rgba(240,50,70,.6)")},0 4px 8px rgba(0,0,0,.6)"></span>' for r in T['forme'])
         return (f'<div class="a" style="left:{x0}px;top:0;width:{w}px;height:1350px;overflow:hidden">'
                 + f'<img class="a" src="file:///home/claude/gfx/decor-{k}.png" style="left:0;top:0;width:{w}px;height:1350px">' +
                 f'<img class="a" src="file:///home/claude/gfx/up-{T["joueur"]}-cr.png" style="left:{w/2-400}px;top:150px;width:800px;height:1000px;object-fit:contain;object-position:50% 0;image-rendering:auto;-webkit-mask-image:linear-gradient(#000 0%,#000 58%,rgba(0,0,0,.55) 74%,transparent 90%);mask-image:linear-gradient(#000 0%,#000 58%,rgba(0,0,0,.55) 74%,transparent 90%);filter:drop-shadow(0 0 3px rgba(0,0,0,.7)) drop-shadow(0 0 28px rgba(0,0,0,.85)) drop-shadow(0 0 60px rgba(0,0,0,.6)) drop-shadow(0 0 2px rgba(255,240,200,.35))">'
@@ -278,6 +319,7 @@ def gold(base,mask):
     return Image.fromarray(out.clip(0,255).astype(np.uint8))
 MASKCSS='.p{background:#000 !important}.p *{visibility:hidden !important;box-shadow:none !important;filter:none !important}.p .g,.p .g *{visibility:visible !important;color:#fff !important;-webkit-text-fill-color:#fff !important;background:none !important;text-shadow:none !important}'
 HIDECSS='.g{color:transparent !important;-webkit-text-fill-color:transparent !important;background:none !important;filter:none !important;text-shadow:none !important}'
+FIT="""()=>{for(const e of document.querySelectorAll('.fit')){const mw=parseFloat(e.style.maxWidth);let f=parseFloat(e.style.fontSize);e.style.maxWidth='none';while(e.getBoundingClientRect().width>mw&&f>14){f-=1;e.style.fontSize=f+'px'}}}"""
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
@@ -286,7 +328,7 @@ async def main():
         for tag,extra in (('base',HIDECSS),('mask',MASKCSS)):
             f=f'{HERE}/t14b-{tag}.html'
             open(f,'w').write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{extra}</style></head><body>{PAGE}</body></html>')
-            pg=await br.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2); await pg.goto(f'file://{f}'); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(500)
+            pg=await br.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2); await pg.goto(f'file://{f}'); await pg.evaluate('document.fonts.ready'); await pg.evaluate(FIT); await pg.wait_for_timeout(500)
             o=OUT.replace('.png',f'-{tag}.png'); await pg.screenshot(path=o); shots.append(o)
         await br.close()
     gold(Image.open(shots[0]).convert('RGB'),Image.open(shots[1])).save(OUT)
