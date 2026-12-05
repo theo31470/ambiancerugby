@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
+import { origine } from "@/lib/origine";
 
 const TYPES: EmailOtpType[] = ["signup", "recovery", "magiclink", "invite", "email_change", "email"];
 
@@ -18,5 +19,5 @@ export async function GET(request: NextRequest) {
   if (code) ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
   else if (tokenHash && type && TYPES.includes(type)) ok = !(await supabase.auth.verifyOtp({ token_hash: tokenHash, type })).error;
 
-  return NextResponse.redirect(new URL(ok ? suite : type === "recovery" ? "/mot-de-passe-oublie?erreur=lien" : "/connexion?erreur=lien", url.origin));
+  return NextResponse.redirect(new URL(ok ? suite : type === "recovery" ? "/mot-de-passe-oublie?erreur=lien" : "/connexion?erreur=lien", origine(request.headers)));
 }

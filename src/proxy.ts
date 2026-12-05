@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { origine } from "@/lib/origine";
 
 // Rafraîchit la session Supabase à chaque requête et protège /compte et le studio (connexion + code à 6 chiffres).
 export async function proxy(request: NextRequest) {
@@ -32,9 +33,7 @@ export async function proxy(request: NextRequest) {
   if (!/(^|\.)ambiance-rugby\.fr$/i.test(hote.replace(/:\d+$/, ""))) response.headers.set("X-Robots-Tag", "noindex");
   const path = request.nextUrl.pathname;
   const vers = (chemin: string, suite: string) => {
-    const url = request.nextUrl.clone();
-    url.pathname = chemin;
-    url.search = "";
+    const url = new URL(chemin, origine(request.headers));
     url.searchParams.set("suite", suite);
     return NextResponse.redirect(url);
   };

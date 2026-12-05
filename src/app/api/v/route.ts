@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { after } from "next/server";
 import { shopDb } from "@/lib/shop/admin";
 import { arrivee, appareilDe, ROBOT } from "@/lib/audience/canal";
+import { origine } from "@/lib/origine";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
   const jour = new Date().toLocaleDateString("fr-CA", { timeZone: "Europe/Paris" });
   const visiteur = createHash("sha256").update(`${ip}|${ua}|${jour}|${process.env.SUPABASE_SERVICE_ROLE_KEY ?? ""}`).digest("hex").slice(0, 20);
-  const hote = new URL(req.url).hostname.replace(/^www\./, "");
+  const hote = new URL(origine(req.headers)).hostname.replace(/^www\./, "");
   const a = b?.e ? arrivee(b.r ?? null, ua, { source: b.s, medium: b.m }, hote) : null;
   const ville = req.headers.get("x-vercel-ip-city");
   const ligne = {
