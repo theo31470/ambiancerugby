@@ -230,8 +230,8 @@ export default async function MatchPage({ params }: PageProps<"/matchs/[id]">) {
           aVenir={new Date(m.kickoff_at) > new Date()} competition={{ nom: m.competition.name, href: `/competitions/${m.competition.slug}` }} />
       </div>
 
-      <section aria-label="Score" data-score-hero className="mt-4 bg-bordeaux text-white rounded-2xl px-4 pt-8 pb-5 sm:px-10 overflow-hidden">
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-8 entree-score">
+      <section aria-label="Score" data-score-hero className="mt-4 bg-bordeaux text-white rounded-2xl px-3 pt-8 pb-5 sm:px-10 overflow-hidden">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-8 entree-score">
           <div style={{ ["--i" as string]: 0 }}><TeamSide team={m.home} align="end" /></div>
           <div className="text-center" style={{ ["--i" as string]: 1 }}>
             {showScore ? (
@@ -436,7 +436,7 @@ function TeamSide({ team, align }: { team: { slug: string; name: string; short_n
   return (
     <Link href={`/clubs/${team.slug}`} className={`flex flex-col items-center sm:flex-row gap-2 sm:gap-4 hover:underline underline-offset-4 ${align === "end" ? "sm:justify-end sm:flex-row-reverse" : ""}`}>
       <TeamBadge team={team} size="lg" />
-      <span className="titre font-bold text-base sm:text-2xl text-center sm:text-left leading-tight">{team.name}</span>
+      <span className="titre font-bold text-sm min-[420px]:text-base sm:text-2xl text-center sm:text-left leading-tight break-words min-w-0">{team.name}</span>
     </Link>
   );
 }
