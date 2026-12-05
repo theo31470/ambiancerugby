@@ -1,5 +1,6 @@
 # SITE_DOMAIN=":80" pour tester par l'adresse IP, puis "ambiance-rugby.fr, www.ambiance-rugby.fr" (HTTPS automatique)
+# Le mode (site normal ou maintenance) est choisi dans mode.caddy par : bash deploy/maintenance.sh on|off
 {$SITE_DOMAIN::80} {
 	encode zstd gzip
-	reverse_proxy app:3000
+	import /etc/caddy/mode.caddy
 }

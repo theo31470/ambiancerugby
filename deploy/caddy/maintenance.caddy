@@ -1,0 +1,16 @@
+# Mode maintenance : le site n'est plus joignable, tout le monde voit la page de maintenance (code 503).
+@actifs path /logo-blanc.png
+handle @actifs {
+	root * /srv/public
+	file_server
+}
+handle {
+	error "maintenance" 503
+}
+handle_errors {
+	header Cache-Control "no-store"
+	header Retry-After "3600"
+	root * /srv/maintenance
+	rewrite * /index.html
+	file_server
+}

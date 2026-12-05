@@ -25,6 +25,9 @@ services:
       SITE_DOMAIN: ${SITE_DOMAIN:-:80}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./mode.caddy:/etc/caddy/mode.caddy:ro
+      - ./maintenance:/srv/maintenance:ro
+      - ../public:/srv/public:ro
       - caddy_data:/data
       - caddy_config:/config
 volumes:
