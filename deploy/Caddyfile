@@ -1,6 +1,81 @@
 # SITE_DOMAIN=":80" pour tester par l'adresse IP, puis "ambiance-rugby.fr, www.ambiance-rugby.fr" (HTTPS automatique)
 # Le mode (site normal ou maintenance) est choisi dans mode.caddy par : bash deploy/maintenance.sh on|off
+# API_DOMAIN="api.ambiance-rugby.fr" : adresse de l'API (base de données auto-hébergée, profil « base »).
+
+(retirer_cors_amont) {
+	# les services répondent parfois eux-mêmes en « accès croisé » : on retire leurs en-têtes, Caddy fixe les siens (un seul exemplaire)
+	header_down -Access-Control-Allow-Origin
+	header_down -Access-Control-Allow-Methods
+	header_down -Access-Control-Allow-Headers
+	header_down -Access-Control-Expose-Headers
+	header_down -Access-Control-Max-Age
+	header_down -Access-Control-Allow-Credentials
+}
+
+(supabase_routes) {
+	handle_path /rest/v1/* {
+		reverse_proxy rest:3000 {
+			import retirer_cors_amont
+		}
+	}
+	handle_path /auth/v1/* {
+		reverse_proxy auth:9999 {
+			import retirer_cors_amont
+		}
+	}
+	handle_path /storage/v1/* {
+		reverse_proxy storage:5000 {
+			import retirer_cors_amont
+		}
+	}
+	# temps réel : le service retrouve son « locataire » grâce au premier mot du nom d'hôte
+	handle /realtime/v1/api/* {
+		uri path_regexp ^/realtime/v1/api/(.*)$ /api/$1
+		reverse_proxy realtime:4000 {
+			header_up Host realtime-dev.supabase-realtime
+			import retirer_cors_amont
+		}
+	}
+	handle /realtime/v1/* {
+		uri path_regexp ^/realtime/v1/(.*)$ /socket/$1
+		reverse_proxy realtime:4000 {
+			header_up Host realtime-dev.supabase-realtime
+			import retirer_cors_amont
+		}
+	}
+	handle {
+		respond "Introuvable" 404
+	}
+}
+
 {$SITE_DOMAIN::80} {
 	encode zstd gzip
 	import /etc/caddy/mode.caddy
+}
+
+# API publique (navigateurs du site) : accès croisé autorisé uniquement depuis le site
+{$API_DOMAIN:http://api.invalide.local} {
+	@origine_site header_regexp Origin ^https://(www\.)?ambiance-rugby\.fr$
+	@preflight {
+		method OPTIONS
+		header_regexp Origin ^https://(www\.)?ambiance-rugby\.fr$
+	}
+	handle @preflight {
+		header Access-Control-Allow-Origin "{http.request.header.Origin}"
+		header Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD"
+		header Access-Control-Allow-Headers "authorization, apikey, content-type, x-client-info, x-supabase-api-version, prefer, range, accept-profile, content-profile, accept, x-upsert, cache-control, if-none-match"
+		header Access-Control-Max-Age "86400"
+		header Vary Origin
+		respond 204
+	}
+	header @origine_site Access-Control-Allow-Origin "{http.request.header.Origin}"
+	header @origine_site Access-Control-Expose-Headers "content-range, x-supabase-api-version"
+	header @origine_site Vary Origin
+	encode zstd gzip
+	import supabase_routes
+}
+
+# Accès interne (conteneurs du serveur : fonctions de synchronisation), jamais publié sur Internet
+http://:8080 {
+	import supabase_routes
 }

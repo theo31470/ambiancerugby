@@ -9,7 +9,7 @@ const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!URL || !KEY) { console.error("NEXT_PUBLIC_SUPABASE_URL ou SUPABASE_SERVICE_ROLE_KEY manquant"); process.exit(1); }
 
 const jour = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
-const dossier = `/sauv/api-${jour}`;
+const dossier = `/sauv/${process.env.SAUV_NOM ?? "api"}-${jour}`;
 mkdirSync(dossier, { recursive: true });
 const H = { apikey: KEY, authorization: `Bearer ${KEY}` };
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
