@@ -4,6 +4,11 @@ handle @actifs {
 	root * /srv/public
 	file_server
 }
+# L'envoi des e-mails de confirmation reste actif (signé, appelé par le service de comptes)
+@hook path /api/auth/email-hook
+handle @hook {
+	reverse_proxy app:3000
+}
 handle {
 	error "maintenance" 503
 }

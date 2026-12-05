@@ -114,7 +114,7 @@ services:
       GOTRUE_MAILER_AUTOCONFIRM: "false"
       # les e-mails de compte partent par le site (Resend) : « Send Email Hook »
       GOTRUE_HOOK_SEND_EMAIL_ENABLED: "true"
-      GOTRUE_HOOK_SEND_EMAIL_URI: http://app:3000/api/auth/email-hook
+      GOTRUE_HOOK_SEND_EMAIL_URI: https://${SITE_DOMAIN}/api/auth/email-hook
       GOTRUE_HOOK_SEND_EMAIL_SECRETS: ${SEND_EMAIL_HOOK_SECRET}
       GOTRUE_SMTP_ADMIN_EMAIL: contact@ambiance-rugby.fr
       GOTRUE_SMTP_HOST: localhost

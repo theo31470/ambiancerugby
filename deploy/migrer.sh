@@ -3,6 +3,8 @@
 #   bash deploy/migrer.sh secrets     génère les secrets dans deploy/.env
 #   bash deploy/migrer.sh demarrer    télécharge et démarre la pile (base, comptes, API, temps réel, stockage, fonctions)
 #   bash deploy/migrer.sh copier      copie les données depuis Supabase hébergé (demande son mot de passe, invisible)
+#   bash deploy/migrer.sh reparer     remet les mots de passe des rôles et redémarre les services
+#   bash deploy/migrer.sh restaurer   recopie depuis les sauvegardes déjà téléchargées (sans mot de passe hébergé)
 #   bash deploy/migrer.sh finaliser   règles, stockage, secrets, adresses, tâches planifiées (arrêtées)
 #   bash deploy/migrer.sh verifier    contrôles de bon fonctionnement + comparaison des données
 #   bash deploy/migrer.sh basculer    le site utilise la nouvelle base (reconstruction)
@@ -17,6 +19,31 @@ POOLER=aws-1-eu-west-3.pooler.supabase.com
 lire() { grep -E "^$1=" .env | head -1 | cut -d= -f2-; }
 psqlbase() { $DC exec -T db psql -U supabase_admin -h localhost -d postgres -v ON_ERROR_STOP=1 "$@"; }
 
+motsdepasse() {
+  psqlbase -v pw="$(lire POSTGRES_PASSWORD)" <<'SQL'
+ALTER ROLE authenticator WITH PASSWORD :'pw';
+ALTER ROLE supabase_auth_admin WITH PASSWORD :'pw';
+ALTER ROLE supabase_storage_admin WITH PASSWORD :'pw';
+ALTER ROLE supabase_functions_admin WITH PASSWORD :'pw';
+ALTER ROLE supabase_admin WITH PASSWORD :'pw';
+ALTER ROLE postgres WITH PASSWORD :'pw';
+SQL
+}
+auth_prete() {
+  [ "$(psqlbase -tA -c "select to_regclass('auth.identities') is not null" 2>/dev/null)" = "t" ] || { echo "Le service de comptes n'a pas créé sa structure : copie refusée. Lance : bash deploy/migrer.sh reparer"; exit 1; }
+}
+restaurer_dumps() {
+  D="$1"; auth_prete
+  echo "3/4 Restauration des comptes…"
+  $DC exec -T db pg_restore -U supabase_admin -h localhost -d postgres --data-only --disable-triggers --no-owner < "$D/auth.dump"
+  echo "4/4 Restauration des données du site (quelques minutes)…"
+  set +e
+  $DC exec -T db pg_restore -U supabase_admin -h localhost -d postgres --no-owner --role=postgres < "$D/public.dump" > "$D/restauration.log" 2>&1
+  set -e
+  echo "Erreurs signalées : $(grep -c 'error' "$D/restauration.log" || true)  (journal : $D/restauration.log)"
+  grep -i 'error' "$D/restauration.log" | head -15 || true
+}
+
 case "${1:-}" in
 secrets)
   bash supabase/generer-secrets.sh ;;
@@ -24,7 +51,9 @@ secrets)
 demarrer)
   grep -q '^JWT_SECRET=' .env || { echo "Lance d'abord : bash deploy/migrer.sh secrets"; exit 1; }
   $DC pull db auth rest realtime storage fn-sync fn-effectifs
-  $DC up -d --wait --wait-timeout 600 db auth storage
+  $DC up -d --wait --wait-timeout 600 db
+  motsdepasse
+  $DC up -d --wait --wait-timeout 300 auth storage
   $DC up -d rest realtime fn-sync fn-effectifs caddy
   sleep 8
   $DC ps
@@ -32,6 +61,7 @@ demarrer)
 
 copier)
   $DC ps --status running db auth | grep -q db || { echo "La pile n'est pas démarrée (migrer.sh demarrer)"; exit 1; }
+  auth_prete
   read -rsp "Mot de passe de la base Supabase HÉBERGÉE (invisible) : " PGPW; echo
   D="$SAUV/migration-$(date +%F-%H%M)"; mkdir -p "$D"; echo "$D" > "$SAUV/derniere-migration"
   dump() { docker run --rm -e PGPASSWORD="$PGPW" -v "$D":/d postgres:17 pg_dump -h "$POOLER" -p 5432 -U "postgres.$REF" -d postgres "$@"; }
@@ -41,14 +71,15 @@ copier)
   dump -Fc -n public --no-owner -f /d/public.dump
   unset PGPW
   ls -lh "$D"
-  echo "3/4 Restauration des comptes…"
-  $DC exec -T db pg_restore -U supabase_admin -h localhost -d postgres --data-only --disable-triggers --no-owner < "$D/auth.dump"
-  echo "4/4 Restauration des données du site (quelques minutes)…"
-  set +e
-  $DC exec -T db pg_restore -U supabase_admin -h localhost -d postgres --no-owner --role=postgres < "$D/public.dump" > "$D/restauration.log" 2>&1
-  set -e
-  echo "Erreurs signalées : $(grep -c 'error' "$D/restauration.log" || true)  (journal : $D/restauration.log)"
-  grep -i 'error' "$D/restauration.log" | head -15 || true ;;
+  restaurer_dumps "$D" ;;
+
+reparer)
+  motsdepasse
+  $DC up -d --force-recreate auth storage rest realtime fn-sync fn-effectifs
+  sleep 20; $DC ps ;;
+
+restaurer)
+  restaurer_dumps "$(cat "$SAUV/derniere-migration")" ;;
 
 finaliser)
   SYNC=$(openssl rand -hex 32); SHOP=$(openssl rand -hex 32)
