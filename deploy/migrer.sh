@@ -26,7 +26,7 @@ FROM pg_roles
 WHERE rolname IN ('authenticator','supabase_auth_admin','supabase_storage_admin','supabase_admin','postgres','pgbouncer')
 \gexec
 SQL
-}}
+}
 auth_prete() {
   [ "$(psqlbase -tA -c "select to_regclass('auth.identities') is not null" 2>/dev/null)" = "t" ] || { echo "Le service de comptes n'a pas créé sa structure : copie refusée. Lance : bash deploy/migrer.sh reparer"; exit 1; }
 }
