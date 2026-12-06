@@ -28,6 +28,7 @@ WHERE rolname IN ('authenticator','supabase_auth_admin','supabase_storage_admin'
 SQL
   psqlbase -c "create schema if not exists _realtime; alter schema _realtime owner to supabase_admin;"
   psqlbase < supabase/proprietaire-auth.sql
+  psqlbase -c "create extension if not exists pg_trgm with schema extensions" -c "create extension if not exists unaccent with schema extensions" -c "create extension if not exists pgcrypto with schema extensions" -c 'create extension if not exists "uuid-ossp" with schema extensions' -c "create extension if not exists pg_net with schema extensions" -c "create extension if not exists pg_stat_statements with schema extensions" -c "create extension if not exists pg_cron" -c "create extension if not exists supabase_vault cascade" >/dev/null
 }
 auth_prete() {
   [ "$(psqlbase -tA -c "select to_regclass('auth.identities') is not null" 2>/dev/null)" = "t" ] || { echo "Le service de comptes n'a pas créé sa structure : copie refusée. Lance : bash deploy/migrer.sh reparer"; exit 1; }
