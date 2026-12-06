@@ -90,7 +90,7 @@
    "c1": "#7a1f4a"
   }
  },
- "photo": "/home/claude/gfx/photo-lou-st.jpg",
+ "photo": "/home/claude/atelier/prod2/split-class.jpg",
  "photo_pos": "50% 50%",
  "row_h": 56,
  "logos_blancs": [],
@@ -225,5 +225,7 @@
  ],
  "full": false,
  "titre": "Classement",
- "script": "Le"
+ "script": "Le",
+ "split": true,
+ "no_logo": true
 }

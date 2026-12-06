@@ -7,7 +7,7 @@ def m(r):
     tv=f'{ed} essai{"s" if ed>1 else ""} à {ee}' if ed is not None and ee is not None else ''
     return dict(dom=key[a],ext=key[b],heure='',score=[sd,se] if sd is not None else None,tv=tv)
 d['titre']='Résultats'; d['script']='Les'; d['row_h']=118
-d['photo']='/home/claude/atelier/prod2/photo-lagivala.jpg'
+d['photo']='/home/claude/atelier/prod2/split-res.jpg'; d['split']=True
 jours={}
 for r in S: jours.setdefault(r[0],[]).append(m(r))
 d['jours']=[dict(jour=j,matchs=ms) for j,ms in jours.items()]

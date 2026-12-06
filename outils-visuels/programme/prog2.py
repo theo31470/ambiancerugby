@@ -190,14 +190,18 @@ def photo():
                 f'<img class="a" src="file://{R}/public/logo-blanc.png" style="left:{PX+40}px;top:{PY+42}px;height:74px;z-index:7;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))">')
     p = D['photo']; pw = 1080 - PW + 120 if FLIP else PX + 120; x0 = 1080 - pw if FLIP else 0; f0 = rgb(FOND)
     fade = f'linear-gradient({270 if FLIP else 90}deg,rgba({f0},0) 45%,rgba({f0},.85))'
+    if D.get('split'): fade = f'linear-gradient({270 if FLIP else 90}deg,rgba({f0},0) 55%,rgba({f0},.9) 80%)'
     vert = (f'<div class="a d" style="right:-8px;bottom:40px;transform-origin:100% 100%;transform:rotate(90deg) translateY(100%);font-size:210px;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);letter-spacing:.02em;z-index:3">{D["comp"]}</div>' if FLIP else
             f'<div class="a d" style="left:-8px;bottom:40px;transform-origin:0 100%;transform:rotate(-90deg) translateY(100%);font-size:210px;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);letter-spacing:.02em;z-index:3">{D["comp"]}</div>')
     glow = (f'<div class="a" style="inset:0;background:radial-gradient(60% 30% at {70 if FLIP else 30}% 0%,rgba({rgb(AC)},.25),transparent 70%);z-index:2"></div>' if T.get('paillettes') else '')
+    if D.get('split'):
+        pw, x0, glow, vert = 1080, 0, '', ''
     return (f'<div class="a" style="inset:0;background:{FOND}"></div>'
             f'<img class="a" src="file://{p}" style="left:{x0}px;top:0;width:{pw}px;height:1350px;object-fit:cover;object-position:{D.get("photo_pos", "50% 50%")};filter:contrast(1.08) saturate(1.05)">'
+            + (f'<div class="a" style="left:{PX+PW if FLIP else 0}px;top:0;width:{1080-PW-PX if FLIP else PX}px;height:1350px"></div>' if False else '') +
             f'<div class="a" style="left:{x0}px;top:0;width:{pw}px;height:1350px;background:{fade},linear-gradient(180deg,rgba({f0},.4),transparent 18%,transparent 70%,rgba({f0},.7))"></div>'
             + glow + vert +
-            f'<img class="a" src="file://{R}/public/logo-blanc.png" style="{"right" if FLIP else "left"}:40px;top:34px;height:96px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));z-index:7">')
+            ('' if D.get('no_logo') else f'<img class="a" src="file://{R}/public/logo-blanc.png" style="{"right" if FLIP else "left"}:40px;top:34px;height:96px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));z-index:7">'))
 PAGE = f'<div class="p">{photo()}{panel()}{sparkles()}</div>'
 async def main():
     from playwright.async_api import async_playwright

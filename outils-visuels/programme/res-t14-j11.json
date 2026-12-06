@@ -90,8 +90,8 @@
    "c1": "#7a1f4a"
   }
  },
- "photo": "/home/claude/atelier/prod2/photo-lagivala.jpg",
- "photo_pos": "45% 50%",
+ "photo": "/home/claude/atelier/prod2/split-res.jpg",
+ "photo_pos": "50% 50%",
  "row_h": 118,
  "logos_blancs": [],
  "jours": [
@@ -177,5 +177,7 @@
   }
  ],
  "titre": "Résultats",
- "script": "Les"
+ "script": "Les",
+ "split": true,
+ "no_logo": false
 }
