@@ -1,5 +1,8 @@
 -- Étapes à faire APRÈS la restauration des données (lancé par migrer.sh finaliser).
 -- Variables psql attendues : sync_secret, shop_secret.
+-- Index de recherche de joueurs par nom (l'extension pg_trgm doit exister avant)
+CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA extensions;
+CREATE INDEX IF NOT EXISTS players_name_trgm ON public.players USING gin (((first_name || ' '::text) || last_name) extensions.gin_trgm_ops);
 \set ON_ERROR_STOP on
 
 -- 1. Délais d'attente des rôles de l'API (protègent la base d'une requête lourde)
