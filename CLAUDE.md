@@ -18,6 +18,7 @@ Commandes utiles :
 - Accès base : `docker compose --profile base exec -T db psql -U supabase_admin -h localhost -d postgres -c "…"`
 - Journaux : `docker compose --profile base logs --tail 30 <service>`
 - Mise à jour du site : `bash deploy/mettre-a-jour.sh` (git pull + reconstruction, plusieurs minutes, forte consommation de mémoire)
+- Mise à jour automatique de nuit : `deploy/mise-a-jour-auto.sh` (cron 4h00, reprises 4h30/5h00/5h30). Elle ne reconstruit que `app`, jamais `db`, refuse s'il y a un match en direct, active la maintenance, teste le site et revient à l'ancienne version en cas d'échec (version fautive notée dans `/var/lib/ambiance-mise-a-jour/dernier-echec`). Journal : `/var/log/mise-a-jour-auto.log`. Les changements de schéma de base restent manuels (sauvegarde + confirmation de Théo). Théo discute avec Claude dans l'application, qui publie sur GitHub : le serveur récupère tout seul la nuit.
 - Sauvegardes : `/opt/sauvegardes/` ; sauvegarde quotidienne de la base `bash deploy/sauvegarde-base.sh` (installée en cron à 3h30). Pas encore de copie hors serveur.
 - `deploy/migrer.sh` : étapes de la migration (reparer, restaurer, verifier…). La migration est terminée ; ne pas relancer `copier`, `restaurer` ni `basculer` sans demande explicite.
 
@@ -43,4 +44,4 @@ Commandes utiles :
 ## État au 06/12/2026 (à mettre à jour)
 
 - Fait : site et base sur le serveur, tâches essentielles allumées (as-live, as-daily, feuilles-espn, effectifs-lnr, etc.), sauvegarde quotidienne installée.
-- À faire : reconstruire le site avec la correction des droits du cache (`Dockerfile`, commit fa4416e, sans urgence, avec maintenance) ; rallumer une à une les tâches éteintes (`as-catchup`, `as-stats`, `diffuseurs`, `effectifs-carriere`, `effectifs-enrich`, `effectifs-squads`, `notes-joueurs`, `rugby-ratings`, `vider-actions`) ; copie des sauvegardes hors du serveur ; mettre à jour les mentions légales (elles citent encore Vercel et Supabase Singapour) ; test d'inscription avec e-mail de confirmation et du paiement boutique.
+- À faire : vérifier la première mise à jour automatique (la nuit suivant l'installation, une reconstruction est forcée : elle embarque la correction des droits du cache du `Dockerfile`, commit fa4416e) et relever sa durée réelle dans le journal ; rallumer une à une les tâches éteintes (`as-catchup`, `as-stats`, `diffuseurs`, `effectifs-carriere`, `effectifs-enrich`, `effectifs-squads`, `notes-joueurs`, `rugby-ratings`, `vider-actions`) ; copie des sauvegardes hors du serveur ; mettre à jour les mentions légales (elles citent encore Vercel et Supabase Singapour) ; test d'inscription avec e-mail de confirmation et du paiement boutique.
