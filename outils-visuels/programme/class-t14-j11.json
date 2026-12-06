@@ -1,0 +1,229 @@
+{
+ "theme": {
+  "cadre": "#b8913f",
+  "accent": "#e9c46a",
+  "panneau": "#0f0d0a",
+  "fond": "#0b0907",
+  "cadre_grad": "linear-gradient(135deg,#fff1c4 0%,#c9a24e 16%,#6b4f1d 48%,#c9a24e 80%,#fff1c4 100%)",
+  "titre_grad": "linear-gradient(180deg,#fff6dc 0%,#f3d58c 40%,#b88a2e 52%,#f6dfa0 70%,#fff3cf 100%)",
+  "relief": [
+   "#8a6420",
+   "#3b2a0c"
+  ],
+  "paillettes": true,
+  "ghost": "top14",
+  "eclats_titre": []
+ },
+ "comp": "Top 14",
+ "journee": "11e journée",
+ "flip": false,
+ "logos_dir": "/tmp/claude-0/-home-claude/a6b2b622-e6d0-5a98-aff0-9617e70986bb/scratchpad/clubs",
+ "clubs": {
+  "st": {
+   "nom": "Toulouse",
+   "abr": "ST",
+   "c1": "#c8102e"
+  },
+  "r92": {
+   "nom": "Racing 92",
+   "abr": "R92",
+   "c1": "#4fa3dc"
+  },
+  "mhr": {
+   "nom": "Montpellier",
+   "abr": "MHR",
+   "c1": "#1d4f91"
+  },
+  "sr": {
+   "nom": "La Rochelle",
+   "abr": "SR",
+   "c1": "#e8c100"
+  },
+  "rcv": {
+   "nom": "Vannes",
+   "abr": "RCV",
+   "c1": "#1c3f7a"
+  },
+  "bay": {
+   "nom": "Bayonne",
+   "abr": "BAY",
+   "c1": "#5fa8dc"
+  },
+  "usap": {
+   "nom": "Perpignan",
+   "abr": "USAP",
+   "c1": "#d9a400"
+  },
+  "asm": {
+   "nom": "Clermont",
+   "abr": "ASM",
+   "c1": "#e8c600"
+  },
+  "co": {
+   "nom": "Castres",
+   "abr": "CO",
+   "c1": "#1b4fa0"
+  },
+  "lou": {
+   "nom": "Lyon",
+   "abr": "LOU",
+   "c1": "#c8102e"
+  },
+  "sp": {
+   "nom": "Pau",
+   "abr": "SP",
+   "c1": "#0a6b3a"
+  },
+  "sfp": {
+   "nom": "Stade Français",
+   "abr": "SFP",
+   "c1": "#e0388f"
+  },
+  "rct": {
+   "nom": "Toulon",
+   "abr": "RCT",
+   "c1": "#c8102e"
+  },
+  "ubb": {
+   "nom": "Bordeaux-Bègles",
+   "abr": "UBB",
+   "c1": "#7a1f4a"
+  }
+ },
+ "photo": "/home/claude/gfx/photo-lou-st.jpg",
+ "photo_pos": "50% 50%",
+ "row_h": 56,
+ "logos_blancs": [],
+ "jours": [],
+ "classement": [
+  {
+   "rank": 1,
+   "k": "sp",
+   "played": 11,
+   "pf": 428,
+   "pa": 300,
+   "points": 37,
+   "form": "DVVDV"
+  },
+  {
+   "rank": 2,
+   "k": "st",
+   "played": 11,
+   "pf": 328,
+   "pa": 256,
+   "points": 37,
+   "form": "VDVDV"
+  },
+  {
+   "rank": 3,
+   "k": "ubb",
+   "played": 11,
+   "pf": 319,
+   "pa": 237,
+   "points": 32,
+   "form": "VVDVD"
+  },
+  {
+   "rank": 4,
+   "k": "mhr",
+   "played": 11,
+   "pf": 328,
+   "pa": 233,
+   "points": 32,
+   "form": "VVVDV"
+  },
+  {
+   "rank": 5,
+   "k": "lou",
+   "played": 11,
+   "pf": 346,
+   "pa": 315,
+   "points": 32,
+   "form": "VVDVV"
+  },
+  {
+   "rank": 6,
+   "k": "rct",
+   "played": 11,
+   "pf": 273,
+   "pa": 243,
+   "points": 31,
+   "form": "VVVDV"
+  },
+  {
+   "rank": 7,
+   "k": "sr",
+   "played": 11,
+   "pf": 268,
+   "pa": 289,
+   "points": 26,
+   "form": "DDVVD"
+  },
+  {
+   "rank": 8,
+   "k": "bay",
+   "played": 11,
+   "pf": 312,
+   "pa": 336,
+   "points": 25,
+   "form": "DDDVD"
+  },
+  {
+   "rank": 9,
+   "k": "asm",
+   "played": 11,
+   "pf": 278,
+   "pa": 284,
+   "points": 24,
+   "form": "DVDVV"
+  },
+  {
+   "rank": 10,
+   "k": "sfp",
+   "played": 11,
+   "pf": 258,
+   "pa": 314,
+   "points": 21,
+   "form": "DVDND"
+  },
+  {
+   "rank": 11,
+   "k": "r92",
+   "played": 11,
+   "pf": 261,
+   "pa": 337,
+   "points": 19,
+   "form": "DDVVD"
+  },
+  {
+   "rank": 12,
+   "k": "usap",
+   "played": 11,
+   "pf": 288,
+   "pa": 376,
+   "points": 16,
+   "form": "DDDDD"
+  },
+  {
+   "rank": 13,
+   "k": "rcv",
+   "played": 11,
+   "pf": 258,
+   "pa": 314,
+   "points": 16,
+   "form": "VDVNV"
+  },
+  {
+   "rank": 14,
+   "k": "co",
+   "played": 11,
+   "pf": 210,
+   "pa": 321,
+   "points": 15,
+   "form": "VDDDD"
+  }
+ ],
+ "full": false,
+ "titre": "Classement",
+ "script": "Le"
+}
