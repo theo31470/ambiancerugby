@@ -1,0 +1,46 @@
+# Ambiance Rugby — consignes pour Claude
+
+Toujours répondre en français. Projet de Théo Sarrat (ambiance-rugby.fr), média rugby. Théo n'est pas administrateur système : expliquer simplement, une étape à la fois, et dire ce que fait une commande avant de la lancer.
+
+Pour le code du site (Next.js) : voir aussi @AGENTS.md
+
+## Où l'on se trouve
+
+Ce dépôt tourne sur un VPS HostMyServers (Lyon, 2 vCPU, 4 Go de RAM, IP 45.145.167.92) dans `/opt/ambiancerugby`. Tout est dans Docker (dossier `deploy/`), derrière Caddy. DNS chez Cloudflare (nuages gris, « DNS only »).
+
+Services (`cd /opt/ambiancerugby/deploy`, toujours `docker compose --profile base …`) :
+- `app` : le site Next.js (port 3000, interne). `caddy` : HTTPS et routage (80/443). Mode maintenance : `bash deploy/maintenance.sh on|off`.
+- Pile Supabase auto-hébergée (migrée depuis Supabase hébergé le 06/12/2026) : `db` (Postgres 17), `auth` (GoTrue), `rest` (PostgREST), `realtime`, `storage`, `fn-sync` et `fn-effectifs` (fonctions Deno). API publique : `https://api.ambiance-rugby.fr` (Caddy), CORS limité au site.
+- Les tâches planifiées sont des jobs `pg_cron` dans la base (`cron.job`), qui appellent `http://app:3000/api/...`, `http://fn-sync:8000/`, etc. via `pg_net`.
+- Supabase hébergé (projet `wsgetpnrloqrsvootoml`) est FIGÉ depuis la bascule : toutes ses tâches sont éteintes. C'est un filet de sécurité, ne pas le rallumer ni l'écrire.
+
+Commandes utiles :
+- Accès base : `docker compose --profile base exec -T db psql -U supabase_admin -h localhost -d postgres -c "…"`
+- Journaux : `docker compose --profile base logs --tail 30 <service>`
+- Mise à jour du site : `bash deploy/mettre-a-jour.sh` (git pull + reconstruction, plusieurs minutes, forte consommation de mémoire)
+- Sauvegardes : `/opt/sauvegardes/` ; sauvegarde quotidienne de la base `bash deploy/sauvegarde-base.sh` (installée en cron à 3h30). Pas encore de copie hors serveur.
+- `deploy/migrer.sh` : étapes de la migration (reparer, restaurer, verifier…). La migration est terminée ; ne pas relancer `copier`, `restaurer` ni `basculer` sans demande explicite.
+
+## Règles de prudence (à respecter strictement)
+
+- Ne jamais redémarrer ni recréer `db` sans l'accord explicite de Théo. Ne jamais supprimer un volume Docker (`db_data`, `storage_data`, `caddy_data`) ni lancer `docker compose down -v`.
+- Avant toute modification de schéma ou de données en masse : faire une sauvegarde (`bash deploy/sauvegarde-base.sh`) et demander confirmation.
+- Ne jamais afficher le contenu de `deploy/.env` (secrets). Pour lire une valeur, l'utiliser sans l'imprimer. Ne jamais copier de secret dans un commit, un message ou un fichier du dépôt.
+- La mémoire est limitée (≈ 2,4 Go utilisés sur 3,8 Go avec toute la pile). Éviter les opérations lourdes (reconstruction du site, gros exports) quand un match est en direct ; en cas de reconstruction, activer la maintenance avant.
+- Ne pas allumer d'un coup les tâches pg_cron lourdes : les rallumer une par une et surveiller `free -h` et les journaux (la base hébergée a été saturée à cause de ça).
+- Commits : message en français, terminé par la ligne `Co-Authored-By: Claude <noreply@anthropic.com>`. Ne pas pousser sans que Théo l'ait demandé.
+
+## Pièges déjà rencontrés
+
+- Le fichier `docker-compose.yml` est dans `deploy/` : toute commande `docker compose` se lance depuis ce dossier.
+- `docker compose restart` ne relit PAS le `.env` ni la config : pour appliquer un changement, utiliser `up -d <service>` (recrée le conteneur).
+- Les variables `NEXT_PUBLIC_*` sont figées à la construction du site : les changer demande de reconstruire `app` (`up -d --build app`).
+- Le résolveur DNS du serveur garde en cache les réponses « introuvable » (plusieurs minutes). Le conteneur `app` joint `api.ambiance-rugby.fr` via `extra_hosts: host-gateway`.
+- `SITE_DOMAIN` dans `.env` contient deux domaines séparés par une virgule : ne pas l'utiliser dans une URL (utiliser `NEXT_PUBLIC_SITE_URL`).
+- Les stats détaillées LNR (plaquages…) sont publiées plusieurs heures après le match : la fonction SQL `feuilles_a_traiter` relit les matchs récents sans plaquages (au plus une fois toutes les 6 h) ; c'est la tâche `feuilles-espn` (route `/api/feuilles`) qui s'en charge, quel que soit son nom.
+- Un test websocket avec `curl` doit forcer `--http1.1`.
+
+## État au 06/12/2026 (à mettre à jour)
+
+- Fait : site et base sur le serveur, tâches essentielles allumées (as-live, as-daily, feuilles-espn, effectifs-lnr, etc.), sauvegarde quotidienne installée.
+- À faire : reconstruire le site avec la correction des droits du cache (`Dockerfile`, commit fa4416e, sans urgence, avec maintenance) ; rallumer une à une les tâches éteintes (`as-catchup`, `as-stats`, `diffuseurs`, `effectifs-carriere`, `effectifs-enrich`, `effectifs-squads`, `notes-joueurs`, `rugby-ratings`, `vider-actions`) ; copie des sauvegardes hors du serveur ; mettre à jour les mentions légales (elles citent encore Vercel et Supabase Singapour) ; test d'inscription avec e-mail de confirmation et du paiement boutique.
