@@ -98,7 +98,7 @@ verifier)
   echo "== Secrets de la base =="; psqlbase -t -c "select 'sync_secret lu par la base : ' || public.check_sync_secret((select decrypted_secret from vault.decrypted_secrets where name='sync_secret'))" 
   echo "== Comparaison des données (lecture par l'API des deux bases) =="
   NOM="nouvelle-$(date +%H%M)"
-  docker run --rm --env-file .env -e SAUV_NOM="$NOM" -e NEXT_PUBLIC_SUPABASE_URL="$API" -e SUPABASE_SERVICE_ROLE_KEY="$(lire SERVICE_ROLE_KEY)" -v "$PWD":/app -v "$SAUV":/sauv -w /app node:22-alpine node sauvegarde-api.mjs | tail -4
+  docker run --rm --add-host "$(lire API_DOMAIN):host-gateway" --env-file .env -e SAUV_NOM="$NOM" -e NEXT_PUBLIC_SUPABASE_URL="$API" -e SUPABASE_SERVICE_ROLE_KEY="$(lire SERVICE_ROLE_KEY)" -v "$PWD":/app -v "$SAUV":/sauv -w /app node:22-alpine node sauvegarde-api.mjs | tail -4
   NOUV=$(ls -dt "$SAUV/$NOM"-* | head -1); ANC=$(ls -dt "$SAUV"/api-* "$SAUV"/avant-* 2>/dev/null | head -1)
   echo "Ancienne : $ANC"; echo "Nouvelle : $NOUV"
   docker run --rm -v "$PWD":/app -v "$SAUV":/sauv -w /app node:22-alpine node supabase/comparer.mjs "/sauv/$(basename "$ANC")" "/sauv/$(basename "$NOUV")" ;;

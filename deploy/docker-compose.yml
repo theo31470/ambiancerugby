@@ -13,6 +13,9 @@ services:
     restart: unless-stopped
     expose:
       - "3000"
+    # le site appelle l'API par son adresse publique : on l'oriente vers ce serveur sans dépendre du cache DNS
+    extra_hosts:
+      - "${API_DOMAIN:-api.invalide.local}:host-gateway"
   caddy:
     image: caddy:2
     restart: unless-stopped
