@@ -94,12 +94,18 @@ verifier)
   echo "== API des données (rôle anonyme) =="; curl -s -m 15 -w "\nHTTP %{http_code}\n" "$API/rest/v1/teams?select=id,name&limit=2" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
   echo "== Stockage =="; curl -s -m 15 -o /dev/null -w "HTTP %{http_code}\n" "$API/storage/v1/status"
   echo "== Temps réel (poignée de main) =="
-  curl -s -m 15 -o /dev/null -w "HTTP %{http_code} (101 attendu)\n" -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" "$API/realtime/v1/websocket?apikey=$KEY&vsn=1.0.0" || true
+  curl -s --http1.1 -m 15 -o /dev/null -w "HTTP %{http_code} (101 attendu)\n" -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" "$API/realtime/v1/websocket?apikey=$KEY&vsn=1.0.0" || true
   echo "== Secrets de la base =="; psqlbase -t -c "select 'sync_secret lu par la base : ' || public.check_sync_secret((select decrypted_secret from vault.decrypted_secrets where name='sync_secret'))" 
   echo "== Comparaison des données (lecture par l'API des deux bases) =="
   NOM="nouvelle-$(date +%H%M)"
   docker run --rm --add-host "$(lire API_DOMAIN):host-gateway" --env-file .env -e SAUV_NOM="$NOM" -e NEXT_PUBLIC_SUPABASE_URL="$API" -e SUPABASE_SERVICE_ROLE_KEY="$(lire SERVICE_ROLE_KEY)" -v "$PWD":/app -v "$SAUV":/sauv -w /app node:22-alpine node sauvegarde-api.mjs | tail -4
-  NOUV=$(ls -dt "$SAUV/$NOM"-* | head -1); ANC=$(ls -dt "$SAUV"/api-* "$SAUV"/avant-* 2>/dev/null | head -1)
+  NOUV=$(ls -dt "$SAUV/$NOM"-* | head -1)
+  ANC=$(ls -dt "$SAUV"/ancienne-* "$SAUV"/api-* "$SAUV"/avant-* 2>/dev/null | head -1 || true)
+  if [ -z "$ANC" ]; then
+    echo "Pas de sauvegarde de référence ici : lecture de Supabase hébergé (adresse et clé encore dans .env)…"
+    docker run --rm --env-file .env -e SAUV_NOM="ancienne-$(date +%H%M)" -v "$PWD":/app -v "$SAUV":/sauv -w /app node:22-alpine node sauvegarde-api.mjs | tail -3
+    ANC=$(ls -dt "$SAUV"/ancienne-* | head -1)
+  fi
   echo "Ancienne : $ANC"; echo "Nouvelle : $NOUV"
   docker run --rm -v "$PWD":/app -v "$SAUV":/sauv -w /app node:22-alpine node supabase/comparer.mjs "/sauv/$(basename "$ANC")" "/sauv/$(basename "$NOUV")" ;;
 
