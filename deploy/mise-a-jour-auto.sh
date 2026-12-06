@@ -8,8 +8,8 @@
 #
 # Ce que fait le script, dans l'ordre :
 #   1. regarde s'il y a du nouveau sur GitHub (sinon il s'arrête sans rien toucher) ;
-#   2. refuse de travailler si un match est en direct, si la mémoire est trop basse ou si des fichiers du serveur ont été modifiés à la main ;
-#   3. active la maintenance, récupère le code, reconstruit SEUL le site (jamais la base de données) ;
+#   2. refuse de travailler si un match est en direct ou si des fichiers du serveur ont été modifiés à la main ;
+#   3. active la maintenance, arrête le site pour libérer sa mémoire (refuse si moins de 1,2 Go restent), récupère le code, reconstruit SEUL le site (jamais la base de données) ;
 #   4. vérifie que le site répond, puis coupe la maintenance ;
 #   5. en cas d'échec : remet l'ancienne version du site et ne réessaie pas la version fautive.
 # La base de données, ses volumes et le fichier .env ne sont jamais touchés.
@@ -97,12 +97,6 @@ if [ "$DIRECT" -gt 0 ]; then
   exit 0
 fi
 
-DISPO=$(free -m | awk '/^Mem:/ {print $7}')
-if [ "${DISPO:-0}" -lt 800 ]; then
-  log "Mémoire disponible trop basse (${DISPO} Mo, il en faut au moins 800) : abandon."
-  exit 1
-fi
-
 # --- 3. Préparation du retour arrière, maintenance, reconstruction ---
 CONTENEUR=$(docker compose --profile base ps -q app)
 if [ -n "$CONTENEUR" ]; then
@@ -129,6 +123,20 @@ test_site() {   # le site répond-il (code HTTP < 500) ? on réessaie jusqu'à ~
 [ -f mode.caddy ] || cp caddy/normal.caddy mode.caddy
 bash maintenance.sh on >/dev/null || log "Attention : la maintenance n'a pas pu être activée."
 DEBUT=$(date +%s)
+
+# le site Next.js occupe souvent ~2 Go de mémoire : pendant la maintenance on l'arrête pour laisser la place à la construction
+docker compose --profile base stop app >/dev/null 2>&1
+DISPO=$(free -m | awk '/^Mem:/ {print $7}')
+if [ "${DISPO:-0}" -lt 1200 ]; then
+  log "Mémoire disponible insuffisante pour reconstruire (${DISPO} Mo, il en faut au moins 1200) : abandon, l'ancien site est remis en ligne."
+  docker compose --profile base start app >/dev/null 2>&1
+  if test_site; then
+    bash maintenance.sh off >/dev/null
+  else
+    log "ATTENTION : l'ancien site ne répond pas après le redémarrage, il reste en MAINTENANCE. Intervention nécessaire."
+  fi
+  exit 1
+fi
 
 if git -C "$DEPOT" merge --ff-only -q origin/main \
    && docker compose --profile base up -d --build app \

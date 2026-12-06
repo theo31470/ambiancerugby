@@ -18,7 +18,7 @@ Commandes utiles :
 - Accès base : `docker compose --profile base exec -T db psql -U supabase_admin -h localhost -d postgres -c "…"`
 - Journaux : `docker compose --profile base logs --tail 30 <service>`
 - Mise à jour du site : `bash deploy/mettre-a-jour.sh` (git pull + reconstruction, plusieurs minutes, forte consommation de mémoire)
-- Mise à jour automatique de nuit : `deploy/mise-a-jour-auto.sh` (cron 4h00, reprises 4h30/5h00/5h30). Elle ne reconstruit que `app`, jamais `db`, refuse s'il y a un match en direct, active la maintenance, teste le site et revient à l'ancienne version en cas d'échec (version fautive notée dans `/var/lib/ambiance-mise-a-jour/dernier-echec`). Journal : `/var/log/mise-a-jour-auto.log`. Les changements de schéma de base restent manuels (sauvegarde + confirmation de Théo). Théo discute avec Claude dans l'application, qui publie sur GitHub : le serveur récupère tout seul la nuit.
+- Mise à jour automatique de nuit : `deploy/mise-a-jour-auto.sh` (cron 4h00, reprises 4h30/5h00/5h30). Elle ne reconstruit que `app`, jamais `db`, refuse s'il y a un match en direct, active la maintenance, arrête `app` pour libérer sa mémoire (refuse sous 1,2 Go disponibles et remet l'ancien site), teste le site et revient à l'ancienne version en cas d'échec (version fautive notée dans `/var/lib/ambiance-mise-a-jour/dernier-echec`). Journal : `/var/log/mise-a-jour-auto.log`. Les changements de schéma de base restent manuels (sauvegarde + confirmation de Théo). Théo discute avec Claude dans l'application, qui publie sur GitHub : le serveur récupère tout seul la nuit.
 - Sauvegardes : `/opt/sauvegardes/` ; sauvegarde quotidienne de la base `bash deploy/sauvegarde-base.sh` (installée en cron à 3h30). Pas encore de copie hors serveur.
 - `deploy/migrer.sh` : étapes de la migration (reparer, restaurer, verifier…). La migration est terminée ; ne pas relancer `copier`, `restaurer` ni `basculer` sans demande explicite.
 
@@ -27,7 +27,7 @@ Commandes utiles :
 - Ne jamais redémarrer ni recréer `db` sans l'accord explicite de Théo. Ne jamais supprimer un volume Docker (`db_data`, `storage_data`, `caddy_data`) ni lancer `docker compose down -v`.
 - Avant toute modification de schéma ou de données en masse : faire une sauvegarde (`bash deploy/sauvegarde-base.sh`) et demander confirmation.
 - Ne jamais afficher le contenu de `deploy/.env` (secrets). Pour lire une valeur, l'utiliser sans l'imprimer. Ne jamais copier de secret dans un commit, un message ou un fichier du dépôt.
-- La mémoire est limitée (≈ 2,4 Go utilisés sur 3,8 Go avec toute la pile). Éviter les opérations lourdes (reconstruction du site, gros exports) quand un match est en direct ; en cas de reconstruction, activer la maintenance avant.
+- La mémoire est limitée : mesuré le 06/12/2026, ≈ 3,0 Go utilisés sur 3,8 Go (swap de 2 Go déjà entamé de ~480 Mo), dont **≈ 2 Go pour le seul conteneur `app` (site Next.js)** ; `db` n'en prend que ≈ 240 Mo. Cause de la grosse consommation du site à élucider (fuite ou cache ?) avant de rallumer les tâches lourdes. Éviter les opérations lourdes (reconstruction du site, gros exports) quand un match est en direct ; en cas de reconstruction, activer la maintenance avant.
 - Ne pas allumer d'un coup les tâches pg_cron lourdes : les rallumer une par une et surveiller `free -h` et les journaux (la base hébergée a été saturée à cause de ça).
 - Commits : message en français, terminé par la ligne `Co-Authored-By: Claude <noreply@anthropic.com>`. Ne pas pousser sans que Théo l'ait demandé.
 
