@@ -17,8 +17,7 @@ const DONNEES: [string, string, string, string][] = [
 ];
 
 const PRESTATAIRES: [string, string, string][] = [
-  ["Supabase", "base de données, comptes et connexion", "données stockées à Paris"],
-  ["Vercel", "hébergement du site", "pages servies depuis Paris ; société américaine"],
+  ["HostMyServers", "hébergement du site, de la base de données, des comptes et des fichiers", "serveur situé en France ; société française"],
   ["Stripe", "paiement de l'abonnement et de la boutique", "Irlande et États-Unis"],
   ["Resend", "envoi des e-mails (confirmation, factures, alertes)", "États-Unis"],
   ["Printful", "fabrication et expédition des commandes", "Lettonie, États-Unis et ateliers de production"],

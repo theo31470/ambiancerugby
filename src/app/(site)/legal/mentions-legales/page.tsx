@@ -23,8 +23,7 @@ export default async function MentionsLegales() {
 
       <Titre id="hebergement">Hébergement</Titre>
       <ul>
-        <li>Site et application : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com). Pages servies depuis Paris.</li>
-        <li>Base de données et comptes membres : Supabase Inc., 970 Toa Payoh North #07-04, Singapour 318992 (supabase.com). Données stockées à Paris (Amazon Web Services, région eu-west-3).</li>
+        <li>Site, application, base de données et comptes membres : HOSTMYSERVERS SARL, 71 rue Francis de Pressensé, 69100 Villeurbanne, France (RCS Lyon 842 789 000), téléphone 09 77 26 00 69 (hostmyservers.fr). Les données sont stockées sur un serveur situé en France.</li>
       </ul>
 
       <Titre id="contenus">Propriété intellectuelle</Titre>
