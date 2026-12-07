@@ -1,0 +1,112 @@
+{
+ "sur": "Top 14 · 11e journée",
+ "titre": "L'équipe de la journée",
+ "pied": "Notes ambiance-rugby.fr · @ambiancerugby",
+ "xv": {
+  "1": {
+   "prenom": "Giorgi",
+   "nom": "Akhaladze",
+   "c": "asm",
+   "note": "8,7",
+   "slug": "giorgi-akhaladze"
+  },
+  "2": {
+   "prenom": "Christopher",
+   "nom": "Tolofua",
+   "c": "mhr",
+   "note": "8,6",
+   "slug": "christopher-tolofua"
+  },
+  "3": {
+   "prenom": "Hugo",
+   "nom": "Parrou",
+   "c": "sp",
+   "note": "8,1",
+   "slug": "hugo-parrou"
+  },
+  "4": {
+   "prenom": "Watisoni",
+   "nom": "Waqanisaravi",
+   "c": "sr",
+   "note": "9,2",
+   "slug": "watisoni-waqanisaravi"
+  },
+  "5": {
+   "prenom": "Posolo",
+   "nom": "Tuilagi",
+   "c": "usap",
+   "note": "8,6",
+   "slug": "posolo-tuilagi"
+  },
+  "6": {
+   "prenom": "Beka",
+   "nom": "Gorgadze",
+   "c": "sp",
+   "note": "9,1",
+   "slug": "beka-gorgadze"
+  },
+  "7": {
+   "prenom": "Dylan",
+   "nom": "Cretin",
+   "c": "lou",
+   "note": "9,1",
+   "slug": "dylan-cretin"
+  },
+  "8": {
+   "prenom": "Ioane",
+   "nom": "Iashagashvili",
+   "c": "rcv",
+   "note": "9,7",
+   "slug": "ioane-iashagashvili"
+  },
+  "9": {
+   "prenom": "Arthur",
+   "nom": "Retière",
+   "c": "ubb",
+   "note": "8,9",
+   "slug": "arthur-retiere"
+  },
+  "10": {
+   "prenom": "Justin",
+   "nom": "Bouraux",
+   "c": "asm",
+   "note": "8,7",
+   "slug": "justin-bouraux"
+  },
+  "11": {
+   "prenom": "Clément",
+   "nom": "Laporte",
+   "c": "sp",
+   "note": "8,3",
+   "slug": "clement-laporte"
+  },
+  "12": {
+   "prenom": "Justo",
+   "nom": "Piccardo",
+   "c": "mhr",
+   "note": "8,4",
+   "slug": "justo-piccardo"
+  },
+  "13": {
+   "prenom": "Alivereti",
+   "nom": "Loaloa",
+   "c": "asm",
+   "note": "9,5",
+   "slug": "alivereti-loaloa"
+  },
+  "14": {
+   "prenom": "Rodrigo",
+   "nom": "Marta",
+   "c": "sp",
+   "note": "8,0",
+   "slug": "rodrigo-de-bivar-weinholtz-cardoso-marta"
+  },
+  "15": {
+   "prenom": "Yohan",
+   "nom": "Orabé",
+   "c": "bay",
+   "note": "8,6",
+   "slug": "yohan-orabe"
+  }
+ }
+}
